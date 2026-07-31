@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMart | Premium Delivery</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2322c55e%22/><text x=%2250%22 y=%2270%22 font-family=%22Outfit, sans-serif%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>F</text></svg>">
+    <meta name="description"
+        content="Your neighborhood supermarket offering fresh product departments, weekly deals, and convenient home delivery.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-basket-shopping"></i>
+                FreshMart
+            </a>
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item dropdown">
+                        <a href="index.html" class="nav-link" style="color: var(--primary-color);">Home <i
+                                class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html">Home 1 (Default)</a></li>
+                            <li><a href="home2.html">Home 2 (Search Focus)</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="shop.html" class="nav-link">Shop</a></li>
+                    <li class="nav-item"><a href="offers.html" class="nav-link">Offers</a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link">Dashboards <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="dashboard.html">User Dashboard</a></li>
+                            <li><a href="admin.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="header-actions-mobile">
+                    <a href="login.html" class="btn btn-primary">Sign In</a>
+                    <button class="btn-toggle dir-toggle" aria-label="Toggle RTL/LTR">LTR</button>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <a href="login.html" class="btn btn-primary desktop-only"
+                    style="padding: 8px 16px; border-radius: 20px; font-size: 14px; text-decoration: none;">Sign In</a>
+                <button id="dirToggle" class="btn-toggle desktop-only dir-toggle"
+                    aria-label="Toggle RTL/LTR">LTR</button>
+                <button id="themeToggle" class="btn-icon theme-toggle" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="hamburger" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="badge">Neighborhood Supermarket</div>
+                    <h1>Your Premium Daily Grocery Store</h1>
+                    <p>Experience the finest fresh produce, exclusive weekly deals, and fast home delivery. Sign in to
+                        track your orders in real-time.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn btn-primary">Start Shopping</a>
+                        <a href="#" class="btn btn-outline">Customer Login</a>
+                    </div>
+                </div>
+                <div class="hero-image"
+                    style="background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('hero-banner.jpeg') center/cover;">
+                    <div class="glass-card mockup-card">
+                        <div class="mockup-header">
+                            <h3><i class="fa-solid fa-truck-fast"></i> Live Delivery Tracking</h3>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="track-step active">
+                                <div class="step-icon"><i class="fa-solid fa-box"></i></div>
+                                <div class="step-text">Order Placed</div>
+                            </div>
+                            <div class="track-line"></div>
+                            <div class="track-step active">
+                                <div class="step-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                                <div class="step-text">Packing Groceries</div>
+                            </div>
+                            <div class="track-line"></div>
+                            <div class="track-step">
+                                <div class="step-icon"><i class="fa-solid fa-house"></i></div>
+                                <div class="step-text">On the Way</div>
+                            </div>
+                        </div>
+                        <p class="mockup-footer">Track your grocery orders straight to your door with our interactive
+                            dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Departments -->
+        <section class="departments container">
+            <div class="section-header">
+                <h2>Product Departments</h2>
+                <p>Explore our wide range of premium quality groceries sorted just for you.</p>
+            </div>
+            <div class="grid-layout">
+                <div class="department-card">
+                    <div class="dept-icon"><i class="fa-solid fa-apple-whole"></i></div>
+                    <h3>Fresh Produce</h3>
+                    <p>Farm fresh fruits & veggies</p>
+                </div>
+                <div class="department-card">
+                    <div class="dept-icon"><i class="fa-solid fa-bread-slice"></i></div>
+                    <h3>Bakery</h3>
+                    <p>Oven-baked breads & pastries</p>
+                </div>
+                <div class="department-card">
+                    <div class="dept-icon"><i class="fa-solid fa-bottle-water"></i></div>
+                    <h3>Beverages</h3>
+                    <p>Juices, sodas & water</p>
+                </div>
+                <div class="department-card">
+                    <div class="dept-icon"><i class="fa-solid fa-cheese"></i></div>
+                    <h3>Dairy & Eggs</h3>
+                    <p>Milk, cheese & fresh eggs</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weekly Deals & Coverage -->
+        <section class="info-section">
+            <div class="container split-layout">
+                <div class="info-card">
+                    <div class="card-icon"><i class="fa-solid fa-tags"></i></div>
+                    <h2>Weekly Deals</h2>
+                    <p>Save big on your everyday essentials with our carefully curated weekly promotions. Fresh deals
+                        every Monday!</p>
+                    <a href="#" class="btn-text">View Deals <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <h2>Home Delivery Coverage</h2>
+                    <p>We deliver right to your neighborhood! Check if we cover your area and enjoy fast, reliable
+                        doorstep delivery.</p>
+                    <a href="#" class="btn-text">Check Coverage <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+        <!-- Featured Products -->
+        <section class="featured-products container">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <a href="home2.html" class="btn-text">Shop All <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_bananas.png" alt="Bananas"></div>
+                    <div class="product-info">
+                        <h3>Organic Bananas</h3>
+                        <p class="price">$1.99 / lb</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_avocados.png" alt="Avocados"></div>
+                    <div class="product-info">
+                        <h3>Hass Avocados</h3>
+                        <p class="price">$2.49 / ea</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_milk.png" alt="Milk"></div>
+                    <div class="product-info">
+                        <h3>Whole Milk 1 Gal</h3>
+                        <p class="price">$3.89 / ea</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_bread.png" alt="Bread"></div>
+                    <div class="product-info">
+                        <h3>Whole Wheat Bread</h3>
+                        <p class="price">$4.29 / ea</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Testimonials -->
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-header center">
+                    <h2>What Our Customers Say</h2>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i></div>
+                        <p>"The freshest produce I've ever bought online. Delivery was perfectly on time and the driver
+                            was so polite!"</p>
+                        <h4>- Sarah Jenkins</h4>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star-half-stroke"></i></div>
+                        <p>"Love the weekly deals! I save so much money compared to my local store, and the quality is
+                            unmatched."</p>
+                        <h4>- Michael T.</h4>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i></div>
+                        <p>"The app makes it so easy to reorder my weekly groceries. FreshMart has completely changed
+                            how I shop."</p>
+                        <h4>- Emily R.</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Signup -->
+        <section class="newsletter-section container">
+            <div class="newsletter-card">
+                <div class="newsletter-content">
+                    <h2>Get 15% Off Your First Order</h2>
+                    <p>Subscribe to our newsletter for exclusive weekly deals, seasonal recipes, and fresh updates
+                        delivered to your inbox.</p>
+                </div>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 16px; display: inline-block;">
+                    <i class="fa-solid fa-basket-shopping"></i> FreshMart
+                </a>
+                <p>Your trusted neighborhood supermarket offering top quality products, weekly deals, and seamless home
+                    delivery.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                    <li><a href="services.html">Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support & Legal</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="dashboard.html">Customer Dashboard</a></li>
+                    <li><a href="#">Delivery Info</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 FreshMart. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

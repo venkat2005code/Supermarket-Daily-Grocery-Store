@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create an Account | FreshMart</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2322c55e%22/><text x=%2250%22 y=%2270%22 font-family=%22Outfit, sans-serif%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>F</text></svg>">
+    <meta name="description" content="Register for a FreshMart account to unlock exclusive savings and fast delivery.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Full-screen Auth Layout -->
+    <div class="auth-page" style="background-image: url('bg-register.jpeg');">
+        
+        <!-- Action Toggles -->
+        <div class="auth-toggles">
+            <button id="dirToggle" class="btn-toggle dir-toggle" aria-label="Toggle RTL/LTR" style="background: var(--surface-color); border-color: var(--border-color);">LTR</button>
+            <button id="themeToggle" class="btn-icon" aria-label="Toggle Theme" style="background: var(--surface-color); border-color: var(--border-color);">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+        
+        <!-- Glassmorphic Panel -->
+        <div class="auth-panel">
+
+            <a href="index.html" class="auth-logo">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <span>FreshMart</span>
+            </a>
+            
+            <div class="auth-header">
+                <h2>Create an Account</h2>
+                <p>Join today for exclusive discounts and free delivery on your first order.</p>
+            </div>
+
+            <form class="auth-form" action="dashboard.html" method="GET">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <div class="auth-options" style="justify-content: flex-start;">
+                    <label style="align-items: flex-start;">
+                        <input type="checkbox" style="accent-color: var(--primary-color); margin-top: 3px;" required> 
+                        <span style="line-height: 1.4;">I agree to the <a href="#">Terms of Service</a> & <a href="#">Privacy Policy</a></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="auth-btn">Create Account</button>
+            </form>
+
+            <div class="social-login">
+                <p>Or sign up with</p>
+                <div style="display: flex; justify-content: center; gap: 1rem;">
+                    <button type="button" class="btn btn-outline" style="flex: 1; padding: 0.5rem; background: var(--bg-color);"><i class="fa-brands fa-google" style="color: #ea4335;"></i></button>
+                    <button type="button" class="btn btn-outline" style="flex: 1; padding: 0.5rem; background: var(--bg-color);"><i class="fa-brands fa-apple" style="color: var(--text-dark);"></i></button>
+                    <button type="button" class="btn btn-outline" style="flex: 1; padding: 0.5rem; background: var(--bg-color);"><i class="fa-brands fa-facebook-f" style="color: #1877f2;"></i></button>
+                </div>
+            </div>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="login.html">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

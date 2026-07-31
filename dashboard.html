@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - Supermarket & Daily Grocery</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2322c55e%22/><text x=%2250%22 y=%2270%22 font-family=%22Outfit, sans-serif%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>F</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-layout">
+
+    <!-- Fixed Collapsible Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo-text">
+                <i class="fa-solid fa-basket-shopping" style="color: var(--primary-color); margin-right: 8px;"></i>
+                FreshMart
+            </a>
+            <button class="toggle-sidebar-btn" id="toggleSidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <!-- All 21 sections -->
+            <a href="#overview" class="nav-item active"><i class="fa-solid fa-house"></i> <span>Overview</span></a>
+            <a href="#search" class="nav-item"><i class="fa-solid fa-magnifying-glass"></i> <span>Smart Search</span></a>
+            <a href="#categories" class="nav-item"><i class="fa-solid fa-border-all"></i> <span>Categories</span></a>
+            <a href="#lists" class="nav-item"><i class="fa-solid fa-list-check"></i> <span>Saved Lists</span></a>
+            <a href="#cart" class="nav-item"><i class="fa-solid fa-cart-shopping"></i> <span>Shopping Cart</span></a>
+            <a href="#active-orders" class="nav-item"><i class="fa-solid fa-box-open"></i> <span>Active Orders</span></a>
+            <a href="#tracking" class="nav-item"><i class="fa-solid fa-truck-fast"></i> <span>Live Tracking</span></a>
+            <a href="#schedule" class="nav-item"><i class="fa-regular fa-calendar-check"></i> <span>Schedule</span></a>
+            <a href="#past-orders" class="nav-item"><i class="fa-solid fa-clock-rotate-left"></i> <span>Past Orders</span></a>
+            <a href="#quick-reorder" class="nav-item"><i class="fa-solid fa-bolt"></i> <span>Quick Reorder</span></a>
+            <a href="#wishlist" class="nav-item"><i class="fa-regular fa-heart"></i> <span>Wishlist</span></a>
+            <a href="#coupons" class="nav-item"><i class="fa-solid fa-ticket"></i> <span>Coupons</span></a>
+            <a href="#rewards" class="nav-item"><i class="fa-solid fa-award"></i> <span>Loyalty Points</span></a>
+            <a href="#notifications" class="nav-item"><i class="fa-regular fa-bell"></i> <span>Notifications</span></a>
+            <a href="#recently-viewed" class="nav-item"><i class="fa-regular fa-eye"></i> <span>Recently Viewed</span></a>
+            <a href="#recommended" class="nav-item"><i class="fa-solid fa-wand-magic-sparkles"></i> <span>Recommended</span></a>
+            <a href="#brands" class="nav-item"><i class="fa-regular fa-star"></i> <span>Favourite Brands</span></a>
+            <a href="#budget" class="nav-item"><i class="fa-solid fa-chart-pie"></i> <span>Budget Tracker</span></a>
+            <a href="#address" class="nav-item"><i class="fa-regular fa-address-book"></i> <span>Address Book</span></a>
+            <a href="#payment" class="nav-item"><i class="fa-regular fa-credit-card"></i> <span>Payment Methods</span></a>
+            <a href="#settings" class="nav-item"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+            
+            <a href="index.html" class="nav-item" style="color: #ef4444; margin-top: 16px; border-top: 1px solid var(--border-color); padding-top: 24px;">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <main class="dashboard-main">
+        
+        <!-- Sticky Header -->
+        <header class="dashboard-header">
+            <div class="header-search">
+                <i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted);"></i>
+                <input type="text" placeholder="Search groceries globally...">
+            </div>
+
+            <div class="header-actions">
+                <button class="toggle-sidebar-btn hamburger"><i class="fa-solid fa-bars"></i></button>
+                <button id="dirToggle" class="btn-toggle">LTR</button>
+                <button id="themeToggle" class="btn-icon"><i class="fa-solid fa-moon"></i></button>
+                
+                <div class="user-profile">
+                    <div class="user-avatar">JD</div>
+                    <span style="font-weight: 600;">John Doe</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 12px; color: var(--text-muted);"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Long Scroll Area (ScrollSpy Target) -->
+        <div class="content-area" id="contentArea">
+            
+            <div style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">
+                Dashboard / <span style="color: var(--primary-color);">Overview</span>
+            </div>
+
+            <!-- 1. Overview -->
+            <section id="overview" class="dashboard-section">
+                <div class="dashboard-card" style="background: linear-gradient(135deg, var(--primary-light), var(--bg-color));">
+                    <h1 style="font-size: 36px; margin-bottom: 12px;">Welcome back, John! <i class="fa-solid fa-hand"></i></h1>
+                    <p style="color: var(--text-muted); font-size: 18px; margin-bottom: 24px;">Your next delivery is scheduled for tomorrow at 10:00 AM.</p>
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                        <button class="btn btn-primary">Track Order</button>
+                        <button class="btn btn-outline">Shop Now</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Smart Grocery Search -->
+            <section id="search" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-magnifying-glass"></i> Smart Search</h2>
+                <div class="dashboard-card">
+                    <div style="display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap;">
+                        <input type="text" placeholder="I'm looking for organic bananas..." style="flex: 1 1 200px; padding: 16px; border-radius: 12px; border: 1px solid var(--border-color); font-size: 16px; font-family: inherit; background: var(--bg-color);">
+                        <button class="btn btn-primary" style="padding: 16px 32px; flex: 1 1 auto;">Search</button>
+                    </div>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <span class="badge" style="background: var(--bg-color); color: var(--text-main); border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 20px; cursor: pointer;">Organic</span>
+                        <span class="badge" style="background: var(--bg-color); color: var(--text-main); border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 20px; cursor: pointer;">Gluten-Free</span>
+                        <span class="badge" style="background: var(--bg-color); color: var(--text-main); border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 20px; cursor: pointer;">On Sale</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Shop by Categories -->
+            <section id="categories" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-border-all"></i> Shop by Categories</h2>
+                <div class="grid-4">
+                    <div class="product-card"><i class="fa-solid fa-apple-whole"></i><h4>Fruits & Veggies</h4></div>
+                    <div class="product-card"><i class="fa-solid fa-bread-slice"></i><h4>Bakery</h4></div>
+                    <div class="product-card"><i class="fa-solid fa-bottle-water"></i><h4>Beverages</h4></div>
+                    <div class="product-card"><i class="fa-solid fa-cheese"></i><h4>Dairy & Eggs</h4></div>
+                </div>
+            </section>
+
+            <!-- 4. Saved Shopping Lists -->
+            <section id="lists" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-list-check"></i> Saved Shopping Lists</h2>
+                <div class="grid-3">
+                    <div class="dashboard-card" style="padding: 24px;">
+                        <h4 style="margin-bottom: 8px; font-size: 18px;">Weekly Essentials</h4>
+                        <p style="color: var(--text-muted); margin-bottom: 16px;">12 Items</p>
+                        <button class="btn btn-outline" style="width: 100%; padding: 10px;">View List</button>
+                    </div>
+                    <div class="dashboard-card" style="padding: 24px;">
+                        <h4 style="margin-bottom: 8px; font-size: 18px;">BBQ Weekend</h4>
+                        <p style="color: var(--text-muted); margin-bottom: 16px;">8 Items</p>
+                        <button class="btn btn-outline" style="width: 100%; padding: 10px;">View List</button>
+                    </div>
+                    <div class="dashboard-card" style="padding: 24px; border: 2px dashed var(--border-color); display: flex; align-items: center; justify-content: center; color: var(--primary-color); cursor: pointer; background: transparent;">
+                        <i class="fa-solid fa-plus" style="font-size: 24px; margin-right: 8px;"></i> Create New
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Current Shopping Cart -->
+            <section id="cart" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-cart-shopping"></i> Current Cart</h2>
+                <div class="dashboard-card" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h3 style="font-size: 24px;">Subtotal: $45.90</h3>
+                        <p style="color: var(--text-muted);">5 items in cart</p>
+                    </div>
+                    <button class="btn btn-primary">Proceed to Checkout</button>
+                </div>
+            </section>
+
+            <!-- 6. Active Orders -->
+            <section id="active-orders" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-box-open"></i> Active Orders</h2>
+                <div class="dashboard-card">
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 16px; margin-bottom: 16px;">
+                        <div>
+                            <p style="color: var(--text-muted);">Order #ORD-8924</p>
+                            <h4 style="font-size: 18px;">Status: <span style="color: var(--primary-color);">In Transit</span></h4>
+                        </div>
+                        <h4 style="font-size: 20px;">$112.50</h4>
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%;">View Details</button>
+                </div>
+            </section>
+
+            <!-- 7. Live Delivery Tracking -->
+            <section id="tracking" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-truck-fast"></i> Live Tracking Mockup</h2>
+                <div class="dashboard-card">
+                    <!-- Customer Live Tracking Map -->
+                    <div class="map-ui-container" style="margin-bottom: 24px; border-radius: 12px; height: 250px;">
+                        <!-- Store Hub -->
+                        <div class="map-marker marker-store" style="top: 20%; left: 20%;">
+                            <div class="marker-tooltip">Supermarket Hub</div>
+                            <div class="marker-icon"><i class="fa-solid fa-store"></i></div>
+                        </div>
+
+                        <!-- Route (Simulated dashed line) -->
+                        <div class="map-route" style="top: 20%; left: 20%; width: 40%; height: 50%; border-top: none; border-left: none;"></div>
+                        
+                        <!-- Driver (Active Delivery) -->
+                        <div class="map-marker marker-active" style="top: 70%; left: 60%;">
+                            <div class="marker-tooltip">Driver: Mike J. • ETA: 12 mins</div>
+                            <div class="marker-icon"><i class="fa-solid fa-truck"></i><div class="marker-pulse"></div></div>
+                        </div>
+
+                        <!-- Customer Home -->
+                        <div class="map-marker marker-customer" style="top: 70%; left: 80%;">
+                            <div class="marker-tooltip">Your Delivery Location</div>
+                            <div class="marker-icon"><i class="fa-solid fa-house"></i></div>
+                        </div>
+
+                        <!-- Controls Overlay -->
+                        <div style="position: absolute; bottom: 16px; right: 16px; background: var(--surface-color); padding: 8px 12px; border-radius: 8px; box-shadow: var(--shadow-sm); font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; border: 1px solid var(--border-color);">
+                            <div style="width: 10px; height: 10px; background: var(--primary-color); border-radius: 50%;"></div> Live GPS
+                        </div>
+                    </div>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item active"><h4>Order Confirmed</h4><p style="color: var(--text-muted); font-size: 14px;">09:00 AM</p></div>
+                        <div class="timeline-item active"><h4>Groceries Packed</h4><p style="color: var(--text-muted); font-size: 14px;">09:15 AM</p></div>
+                        <div class="timeline-item"><h4>Out for Delivery</h4><p style="color: var(--text-muted); font-size: 14px;">Pending</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. Delivery Schedule -->
+            <section id="schedule" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-regular fa-calendar-check"></i> Delivery Schedule</h2>
+                <div class="grid-4">
+                    <div class="product-card" style="border-color: var(--primary-color);"><h4>Today</h4><p>10 AM - 12 PM</p></div>
+                    <div class="product-card"><h4>Tomorrow</h4><p>2 PM - 4 PM</p></div>
+                    <div class="product-card"><h4>Wednesday</h4><p>Anytime</p></div>
+                    <div class="product-card"><i class="fa-regular fa-calendar" style="font-size: 24px;"></i><h4>Custom</h4></div>
+                </div>
+            </section>
+
+            <!-- 9. Past Orders -->
+            <section id="past-orders" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-clock-rotate-left"></i> Past Orders</h2>
+                <div class="dashboard-card">
+                    <table style="width: 100%; text-align: left; border-collapse: collapse;">
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <th style="padding: 16px 0;">Order ID</th>
+                            <th style="padding: 16px 0;">Date</th>
+                            <th style="padding: 16px 0;">Total</th>
+                            <th style="padding: 16px 0;">Action</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 16px 0;">#ORD-7731</td>
+                            <td style="padding: 16px 0;">Jul 20, 2026</td>
+                            <td style="padding: 16px 0;">$89.00</td>
+                            <td style="padding: 16px 0;"><button class="btn-text" style="color: var(--primary-color); border:none; background:none; cursor:pointer;">View</button></td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 10. Quick Reorder -->
+            <section id="quick-reorder" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-bolt"></i> Quick Reorder</h2>
+                <div class="grid-4">
+                    <div class="product-card"><i class="fa-solid fa-egg"></i><h4>Organic Eggs</h4><div class="price">$5.99</div><button class="btn btn-primary" style="padding: 8px 16px; width: 100%;">Add</button></div>
+                    <div class="product-card"><i class="fa-solid fa-bottle-droplet"></i><h4>Whole Milk</h4><div class="price">$3.49</div><button class="btn btn-primary" style="padding: 8px 16px; width: 100%;">Add</button></div>
+                </div>
+            </section>
+
+            <!-- 11. Wishlist -->
+            <section id="wishlist" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-regular fa-heart"></i> Wishlist</h2>
+                <div class="grid-4">
+                    <div class="product-card"><i class="fa-solid fa-seedling"></i><h4>Almond Butter</h4><div class="price">$8.99</div></div>
+                    <div class="product-card"><i class="fa-solid fa-carrot"></i><h4>Fresh Carrots</h4><div class="price">$2.99</div></div>
+                </div>
+            </section>
+
+            <!-- 12. Coupons -->
+            <section id="coupons" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-ticket"></i> Digital Coupons</h2>
+                <div class="grid-2">
+                    <div class="dashboard-card" style="border-left: 8px solid var(--primary-color);">
+                        <h3>20% OFF Fresh Produce</h3>
+                        <p style="color: var(--text-muted); margin: 8px 0;">Expires in 3 days</p>
+                        <button class="btn btn-outline" style="padding: 8px 16px;">Apply Coupon</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 13. Rewards -->
+            <section id="rewards" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-award"></i> Loyalty Points</h2>
+                <div class="dashboard-card" style="text-align: center;">
+                    <div class="progress-ring">
+                        <div class="progress-ring-inner">
+                            <span style="font-size: 24px; color: var(--primary-color);">450</span>
+                            <span style="font-size: 12px; color: var(--text-muted);">Points</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 16px;">You are 50 points away from a $10 Reward!</p>
+                </div>
+            </section>
+
+            <!-- 14. Notifications -->
+            <section id="notifications" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-regular fa-bell"></i> Notifications</h2>
+                <div class="dashboard-card">
+                    <div style="padding: 16px; background: var(--bg-color); border-radius: 12px; margin-bottom: 12px;">
+                        <strong>Flash Sale Alert!</strong> 50% off on all bakery items for the next 2 hours.
+                    </div>
+                    <div style="padding: 16px; background: var(--bg-color); border-radius: 12px;">
+                        <strong>Order Delivered.</strong> Your order #ORD-7731 was successfully delivered.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 15. Recently Viewed -->
+            <section id="recently-viewed" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-regular fa-eye"></i> Recently Viewed</h2>
+                <div class="grid-4">
+                    <div class="product-card"><h4>Olive Oil</h4><div class="price">$12.99</div></div>
+                    <div class="product-card"><h4>Pasta</h4><div class="price">$2.49</div></div>
+                </div>
+            </section>
+
+            <!-- 16. Recommended -->
+            <section id="recommended" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Recommended for You</h2>
+                <div class="grid-4">
+                    <div class="product-card" style="background: var(--primary-light);"><h4>Premium Coffee</h4><div class="price">$14.99</div></div>
+                    <div class="product-card" style="background: var(--primary-light);"><h4>Dark Chocolate</h4><div class="price">$4.99</div></div>
+                </div>
+            </section>
+
+            <!-- 17. Brands -->
+            <section id="brands" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-regular fa-star"></i> Favourite Brands</h2>
+                <div class="grid-4">
+                    <div class="product-card" style="font-size: 24px; font-weight: 700; color: var(--text-muted);">Brand A</div>
+                    <div class="product-card" style="font-size: 24px; font-weight: 700; color: var(--text-muted);">Brand B</div>
+                </div>
+            </section>
+
+            <!-- 18. Budget Tracker -->
+            <section id="budget" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-chart-pie"></i> Budget Tracker</h2>
+                <div class="dashboard-card">
+                    <p style="margin-bottom: 8px;">Monthly Spend: <strong>$350</strong> / $500</p>
+                    <div style="width: 100%; height: 16px; background: var(--bg-color); border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
+                        <div style="height: 100%; width: 70%; background: var(--primary-color);"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 19. Address Book -->
+            <section id="address" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-regular fa-address-book"></i> Address Book</h2>
+                <div class="grid-2">
+                    <div class="dashboard-card" style="padding: 24px;">
+                        <h4 style="margin-bottom: 8px;">Home</h4>
+                        <p style="color: var(--text-muted);">123 Main St, Apt 4B<br>New York, NY 10001</p>
+                    </div>
+                    <div class="dashboard-card" style="padding: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px dashed var(--border-color); background: transparent; color: var(--primary-color);">
+                        <i class="fa-solid fa-plus" style="margin-right: 8px;"></i> Add Address
+                    </div>
+                </div>
+            </section>
+
+            <!-- 20. Payment Methods -->
+            <section id="payment" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-regular fa-credit-card"></i> Payment Methods</h2>
+                <div class="grid-2">
+                    <div class="dashboard-card" style="padding: 24px; background: linear-gradient(135deg, #1e293b, #0f172a); color: white;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 24px;">
+                            <i class="fa-brands fa-cc-visa" style="font-size: 32px;"></i>
+                            <span>Credit Card</span>
+                        </div>
+                        <p style="letter-spacing: 2px;">**** **** **** 4242</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 21. Settings -->
+            <section id="settings" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-gear"></i> Profile & Settings</h2>
+                <div class="dashboard-card">
+                    <div class="grid-2">
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Full Name</label>
+                            <input type="text" value="John Doe" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); font-family: inherit; color: var(--text-main);">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Email Address</label>
+                            <input type="email" value="john@example.com" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); font-family: inherit; color: var(--text-main);">
+                        </div>
+                    </div>
+                    <div style="margin-top: 24px;">
+                        <button class="btn btn-primary">Save Changes</button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Floating Actions -->
+    <div class="floating-actions">
+        <!-- Back to Top (hidden by default) -->
+        <button class="float-btn" id="backToTop" style="display: none; opacity: 0;"><i class="fa-solid fa-arrow-up"></i></button>
+        <!-- Support Bubble -->
+        <button class="float-btn"><i class="fa-regular fa-message"></i></button>
+    </div>
+
+    <!-- Script references -->
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - FreshMart</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2322c55e%22/><text x=%2250%22 y=%2270%22 font-family=%22Outfit, sans-serif%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>F</text></svg>">
+    <meta name="description"
+        content="Shop fresh produce, daily essentials, and premium groceries online with fast delivery.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-header {
+            padding: calc(var(--header-height) + 80px) 24px 80px;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), var(--bg-color)), url('bg-shop.jpeg') center/cover;
+        }
+
+        [data-theme="dark"] .page-header {
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), var(--bg-color)), url('bg-shop.jpeg') center/cover;
+        }
+
+        .page-header h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary-color), #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 32px;
+        }
+
+        .search-bar-large {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--surface-color);
+            border-radius: 24px;
+            padding: 8px 8px 8px 24px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .search-bar-large input {
+            flex: 1 1 200px;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            outline: none;
+            color: var(--text-main);
+        }
+
+        .search-bar-large button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            flex: 1 1 auto;
+        }
+
+        .search-bar-large button:hover {
+            background: var(--primary-dark);
+        }
+
+        .category-nav {
+            padding: 24px 0;
+            background: var(--surface-color);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: var(--header-height);
+            z-index: 90;
+        }
+
+        .cat-list {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scrollbar-width: none;
+        }
+
+        .cat-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-item {
+            padding: 12px 24px;
+            border-radius: 30px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            white-space: nowrap;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .cat-item:hover,
+        .cat-item.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .bulk-banner {
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            color: white;
+            padding: 40px;
+            border-radius: 24px;
+            margin: 60px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .bulk-banner h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .bulk-banner .btn {
+            background: white;
+            color: #ea580c;
+            border: none;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-basket-shopping"></i>
+                FreshMart
+            </a>
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item dropdown">
+                        <a href="index.html" class="nav-link">Home <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html">Home 1 (Default)</a></li>
+                            <li><a href="home2.html">Home 2 (Search Focus)</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="shop.html" class="nav-link"
+                            style="color: var(--primary-color);">Shop</a></li>
+                    <li class="nav-item"><a href="offers.html" class="nav-link">Offers</a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link">Dashboards <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="dashboard.html">User Dashboard</a></li>
+                            <li><a href="admin.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="header-actions-mobile">
+                    <a href="login.html" class="btn btn-primary">Sign In</a>
+                    <button class="btn-toggle dir-toggle" aria-label="Toggle RTL/LTR">LTR</button>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <a href="login.html" class="btn btn-primary desktop-only"
+                    style="padding: 8px 16px; border-radius: 20px; font-size: 14px; text-decoration: none;">Sign In</a>
+                <button id="dirToggle" class="btn-toggle desktop-only dir-toggle"
+                    aria-label="Toggle RTL/LTR">LTR</button>
+                <button id="themeToggle" class="btn-icon theme-toggle" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="hamburger" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Fresh Produce & Essentials</h1>
+                <p>Shop from over 10,000 quality grocery items, organic produce, and everyday household essentials
+                    delivered straight to your door.</p>
+                <div class="search-bar-large">
+                    <input type="text" placeholder="Search for apples, milk, bread...">
+                    <button><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Category Navigation -->
+        <section class="category-nav">
+            <div class="container">
+                <div class="cat-list">
+                    <a href="#" class="cat-item active">All Products</a>
+                    <a href="#" class="cat-item">Fruits & Vegetables</a>
+                    <a href="#" class="cat-item">Dairy & Eggs</a>
+                    <a href="#" class="cat-item">Meat & Seafood</a>
+                    <a href="#" class="cat-item">Bakery</a>
+                    <a href="#" class="cat-item">Pantry Staples</a>
+                    <a href="#" class="cat-item">Beverages</a>
+                    <a href="#" class="cat-item">Household</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Featured Bestsellers -->
+        <section class="container" style="padding: 60px 24px 20px;">
+            <div class="section-header">
+                <h2>Weekly Bestsellers</h2>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_bananas.png" alt="Bananas"></div>
+                    <div class="product-info">
+                        <h3>Organic Bananas</h3>
+                        <p class="price">$1.99 / lb</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_milk.png" alt="Milk"></div>
+                    <div class="product-info">
+                        <h3>Whole Milk 1 Gal</h3>
+                        <p class="price">$3.89 / ea</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_bread.png" alt="Bread"></div>
+                    <div class="product-info">
+                        <h3>Whole Wheat Bread</h3>
+                        <p class="price">$4.29 / ea</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_avocados.png" alt="Avocados"></div>
+                    <div class="product-info">
+                        <h3>Hass Avocados (4-Pack)</h3>
+                        <p class="price">$5.99 / ea</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Bulk Buy / Wholesale Deals -->
+        <section class="container">
+            <div class="bulk-banner">
+                <div>
+                    <h2>Save Up to 30% on Bulk Buys</h2>
+                    <p style="font-size: 18px; opacity: 0.9;">Stock up your pantry with family-sized essentials and
+                        wholesale deals.</p>
+                </div>
+                <button class="btn btn-primary" style="padding: 16px 32px; font-size: 18px; border-radius: 30px;">Shop
+                    Bulk <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </section>
+
+        <!-- 5. Main Product Grid -->
+        <section class="container" style="padding: 20px 24px 80px;">
+            <div class="section-header">
+                <h2>All Products</h2>
+                <select
+                    style="padding: 10px 20px; border-radius: 20px; border: 1px solid var(--border-color); background: var(--surface-color); color: var(--text-main); outline: none;">
+                    <option>Sort by: Popularity</option>
+                    <option>Sort by: Price (Low to High)</option>
+                    <option>Sort by: Price (High to Low)</option>
+                </select>
+            </div>
+            <div class="product-grid" style="margin-top: 24px;">
+                <!-- Row 1 -->
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_potatoes.png" alt="Potatoes"></div>
+                    <div class="product-info">
+                        <h3>Russet Potatoes (5 lbs)</h3>
+                        <p class="price">$4.49 / ea</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_apples.png" alt="Apples"></div>
+                    <div class="product-info">
+                        <h3>Fuji Apples</h3>
+                        <p class="price">$2.49 / lb</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_eggs.png" alt="Eggs"></div>
+                    <div class="product-info">
+                        <h3>Large Brown Eggs (Dozen)</h3>
+                        <p class="price">$3.29 / ea</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_strawberries.png" alt="Strawberries"></div>
+                    <div class="product-info">
+                        <h3>Fresh Strawberries (16 oz)</h3>
+                        <p class="price">$4.99 / ea</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Row 2 -->
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_cheese.png" alt="Cheese"></div>
+                    <div class="product-info">
+                        <h3>Cheddar Cheese Block</h3>
+                        <p class="price">$5.49 / ea</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_carrots.png" alt="Carrots"></div>
+                    <div class="product-info">
+                        <h3>Organic Carrots</h3>
+                        <p class="price">$1.99 / bunch</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_cereal.png" alt="Cereal"></div>
+                    <div class="product-info">
+                        <h3>Honey Nut Cereal</h3>
+                        <p class="price">$4.79 / ea</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="prod_chicken.png" alt="Chicken"></div>
+                    <div class="product-info">
+                        <h3>Chicken Breast (Boneless)</h3>
+                        <p class="price">$6.99 / lb</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn btn-primary">Load More Products</button>
+            </div>
+        </section>
+
+        <!-- 6. Quick Delivery Promo -->
+        <section class="delivery-promo"
+            style="background: var(--surface-color); padding: 80px 24px; text-align: center; border-top: 1px solid var(--border-color);">
+            <div class="container">
+                <i class="fa-solid fa-truck-fast"
+                    style="font-size: 64px; color: var(--primary-color); margin-bottom: 24px;"></i>
+                <h2 style="font-size: 36px; margin-bottom: 16px;">Groceries in 30 Minutes!</h2>
+                <p style="font-size: 18px; color: var(--text-muted); max-width: 600px; margin: 0 auto 32px;">Download
+                    the FreshMart mobile app to enjoy lightning-fast delivery and real-time GPS tracking.</p>
+                <div style="display: flex; gap: 16px; justify-content: center;">
+                    <a href="#" class="btn btn-outline" style="display: flex; gap: 8px; align-items: center;"><i
+                            class="fa-brands fa-apple" style="font-size: 24px;"></i> App Store</a>
+                    <a href="#" class="btn btn-outline" style="display: flex; gap: 8px; align-items: center;"><i
+                            class="fa-brands fa-google-play" style="font-size: 24px;"></i> Google Play</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 16px; display: inline-block;">
+                    <i class="fa-solid fa-basket-shopping"></i> FreshMart
+                </a>
+                <p>Your trusted neighborhood supermarket offering top quality products, weekly deals, and seamless home
+                    delivery.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                    <li><a href="services.html">Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support & Legal</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="dashboard.html">Customer Dashboard</a></li>
+                    <li><a href="#">Delivery Info</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 FreshMart. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

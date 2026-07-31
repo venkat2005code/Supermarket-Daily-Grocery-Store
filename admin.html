@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supermarket ERP - Admin Dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2322c55e%22/><text x=%2250%22 y=%2270%22 font-family=%22Outfit, sans-serif%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>F</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        /* Admin ERP Specific Components */
+        
+        /* KPI Cards */
+        .kpi-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+        .kpi-info h4 { color: var(--text-muted); font-size: 14px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .kpi-info h2 { font-size: 32px; font-weight: 700; color: var(--text-main); }
+        .kpi-icon { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+        .kpi-trend { font-size: 14px; font-weight: 600; margin-top: 8px; display: flex; align-items: center; gap: 4px; }
+        .trend-up { color: var(--primary-color); }
+        .trend-down { color: #ef4444; }
+
+        /* Data Tables */
+        .erp-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        .erp-table th, .erp-table td { padding: 16px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        .erp-table th { font-weight: 600; color: var(--text-muted); text-transform: uppercase; font-size: 13px; letter-spacing: 0.5px; }
+        .erp-table tr:hover td { background: var(--bg-color); }
+        .status-badge { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .status-active { background: rgba(16, 185, 129, 0.1); color: var(--primary-color); }
+        .status-warning { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+        .status-danger { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+
+        /* Kanban Board for Orders */
+        .kanban-board { display: flex; gap: 24px; overflow-x: auto; padding-bottom: 16px; }
+        .kanban-column { flex: 1; min-width: 300px; background: var(--bg-color); border-radius: 16px; padding: 16px; border: 1px solid var(--border-color); }
+        .kanban-header { font-weight: 700; font-size: 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+        .kanban-card { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px; margin-bottom: 12px; cursor: grab; box-shadow: var(--shadow-sm); }
+        .kanban-card:active { cursor: grabbing; }
+
+        /* Heatmap Placeholder */
+        .heatmap-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+        .heat-cell { height: 30px; border-radius: 4px; }
+        .heat-low { background: rgba(16, 185, 129, 0.2); }
+        .heat-med { background: rgba(16, 185, 129, 0.6); }
+        .heat-high { background: var(--primary-color); }
+
+        /* Chart Placeholders */
+        .chart-placeholder { width: 100%; height: 300px; background: var(--bg-color); border-radius: 16px; border: 1px dashed var(--border-color); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted); }
+        .chart-placeholder i { font-size: 48px; color: var(--border-color); margin-bottom: 16px; }
+
+        /* Driver Assignment Panel */
+        .driver-card { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid var(--border-color); border-radius: 16px; margin-bottom: 12px; background: var(--surface-color); }
+        .driver-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--primary-light); color: var(--primary-color); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; }
+        .driver-info { flex: 1; }
+
+        /* Live Map Interface */
+        .map-ui-container { position: relative; width: 100%; height: 500px; background-color: var(--border-color); background-image: linear-gradient(rgba(255,255,255,0.2) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,0.2) 2px, transparent 2px), linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px; background-position:-2px -2px, -2px -2px, -1px -1px, -1px -1px; border-radius: 24px; overflow: hidden; border: 1px solid var(--border-color); box-shadow: var(--shadow-md); }
+        .map-marker { position: absolute; display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -100%); cursor: pointer; z-index: 10; }
+        .marker-icon { width: 44px; height: 44px; background: var(--surface-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: 3px solid white; font-size: 18px; position: relative; z-index: 2; }
+        .marker-pulse { position: absolute; width: 44px; height: 44px; border-radius: 50%; background: inherit; animation: pulse-ring 2s infinite cubic-bezier(0.215, 0.61, 0.355, 1); z-index: 1; }
+        .marker-tooltip { background: var(--surface-color); padding: 8px 12px; border-radius: 8px; box-shadow: var(--shadow-lg); font-size: 12px; font-weight: 600; margin-bottom: 12px; white-space: nowrap; opacity: 0; transform: translateY(10px); transition: all 0.3s; pointer-events: none; border: 1px solid var(--border-color); }
+        .map-marker:hover .marker-tooltip { opacity: 1; transform: translateY(0); }
+        .marker-store .marker-icon { background: var(--text-main); color: var(--bg-color); border-color: var(--surface-color); }
+        .marker-active .marker-icon { background: var(--primary-color); color: white; border-color: white; }
+        .marker-warning .marker-icon { background: #f59e0b; color: white; border-color: white; }
+        @keyframes pulse-ring { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(2.2); opacity: 0; } }
+        .map-route { position: absolute; border: 3px dashed var(--primary-color); opacity: 0.4; z-index: 5; }
+        .map-controls { position: absolute; top: 24px; left: 24px; background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 20px; border-radius: 16px; box-shadow: var(--shadow-lg); border: 1px solid var(--glass-border); z-index: 20; width: 280px; }
+        .map-controls h3 { font-size: 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+        .fleet-stat { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; font-weight: 500; }
+
+        /* Bar Chart UI */
+        .bar-chart-container { display: flex; height: 250px; margin-top: 16px; position: relative; }
+        .chart-y-axis { display: flex; flex-direction: column; justify-content: space-between; padding-right: 16px; border-right: 1px dashed var(--border-color); color: var(--text-muted); font-size: 12px; font-weight: 500; text-align: right; width: 45px; }
+        .chart-bars { flex: 1; display: flex; justify-content: space-around; align-items: flex-end; padding-left: 16px; position: relative; }
+        .chart-bars::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(to bottom, var(--border-color) 1px, transparent 1px); background-size: 100% 20%; z-index: 0; opacity: 0.5; }
+        .chart-month { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; z-index: 1; width: 100%; }
+        .bar-group { display: flex; gap: 4px; align-items: flex-end; height: 100%; width: 100%; justify-content: center; padding-bottom: 8px; }
+        .bar { width: 16px; border-radius: 4px 4px 0 0; transition: height 1s ease-out; position: relative; cursor: pointer; }
+        .bar-primary { background: var(--primary-color); }
+        .bar-secondary { background: #fbbf24; }
+        .bar:hover::after { content: attr(data-value); position: absolute; top: -30px; left: 50%; transform: translateX(-50%); background: var(--surface-color); padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); color: var(--text-main); white-space: nowrap; z-index: 10;}
+        .month-label { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-top: 8px; }
+
+        /* Area Chart UI */
+        .chart-point { transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; transform-box: fill-box; transform-origin: center; }
+        .chart-point:hover { transform: scale(1.8); stroke-width: 4; }
+
+        /* Quick Action Header Buttons */
+        .btn-quick { padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 14px; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+
+        /* Donut Chart UI */
+        .donut-chart-container { display: flex; align-items: center; justify-content: center; position: relative; height: 180px; margin: 24px 0; }
+        .donut-chart { width: 180px; height: 180px; border-radius: 50%; background: conic-gradient(var(--primary-color) 0% 45%, #fbbf24 45% 75%, #3b82f6 75% 90%, #ef4444 90% 100%); position: relative; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .donut-chart:hover { transform: scale(1.05); }
+        .donut-inner { width: 120px; height: 120px; border-radius: 50%; background: var(--surface-color); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); }
+        .donut-inner span { font-size: 26px; font-weight: 700; color: var(--text-main); line-height: 1; }
+        .donut-inner small { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 6px; }
+        .chart-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: auto; }
+        .legend-item { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 500; color: var(--text-main); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); transition: all 0.2s; cursor: pointer; }
+        .legend-item:hover { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+        .legend-dot { width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+
+        /* Heatmap UI */
+        .heatmap-container { display: grid; grid-template-columns: 40px repeat(12, 1fr); gap: 4px; margin-top: 16px; position: relative; }
+        .heatmap-y-label { display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-size: 12px; font-weight: 500; color: var(--text-muted); grid-column: 1; }
+        .heatmap-cell { height: 32px; border-radius: 6px; cursor: pointer; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; }
+        .heatmap-cell:hover { transform: scale(1.15); z-index: 10; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.1); }
+        .heatmap-cell:hover::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--surface-color); padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); color: var(--text-main); white-space: nowrap; pointer-events: none; z-index: 20;}
+        .hm-1 { background: rgba(16, 185, 129, 0.15); }
+        .hm-2 { background: rgba(16, 185, 129, 0.35); }
+        .hm-3 { background: rgba(16, 185, 129, 0.6); }
+        .hm-4 { background: rgba(16, 185, 129, 0.85); }
+        .hm-5 { background: var(--primary-color); box-shadow: 0 0 8px rgba(16, 185, 129, 0.4); }
+        .heatmap-x-axis { display: grid; grid-template-columns: 40px repeat(12, 1fr); gap: 4px; margin-top: 8px; }
+        .heatmap-x-label { font-size: 11px; font-weight: 500; color: var(--text-muted); text-align: center; }
+    </style>
+</head>
+<body class="dashboard-layout">
+
+    <!-- Fixed Collapsible Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo-text">
+                <i class="fa-solid fa-basket-shopping" style="color: var(--primary-color); margin-right: 8px;"></i>
+                ERP Admin
+            </a>
+            <button class="toggle-sidebar-btn" id="toggleSidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-item active"><i class="fa-solid fa-chart-line"></i> <span>Overview</span></a>
+            <a href="#products" class="nav-item"><i class="fa-solid fa-boxes-stacked"></i> <span>Products</span></a>
+            <a href="#departments" class="nav-item"><i class="fa-solid fa-layer-group"></i> <span>Departments</span></a>
+            <a href="#categories" class="nav-item"><i class="fa-solid fa-tags"></i> <span>Categories</span></a>
+            <a href="#inventory" class="nav-item"><i class="fa-solid fa-warehouse"></i> <span>Inventory</span></a>
+            <a href="#low-stock" class="nav-item"><i class="fa-solid fa-triangle-exclamation"></i> <span>Low Stock</span></a>
+            <a href="#orders" class="nav-item"><i class="fa-solid fa-cart-arrow-down"></i> <span>Orders</span></a>
+            <a href="#delivery" class="nav-item"><i class="fa-solid fa-truck-fast"></i> <span>Delivery Mgmt</span></a>
+            <a href="#staff" class="nav-item"><i class="fa-solid fa-users-gear"></i> <span>Delivery Staff</span></a>
+            <a href="#customers" class="nav-item"><i class="fa-solid fa-users"></i> <span>Customers</span></a>
+            <a href="#suppliers" class="nav-item"><i class="fa-solid fa-handshake"></i> <span>Suppliers</span></a>
+            <a href="#purchase-orders" class="nav-item"><i class="fa-solid fa-file-invoice-dollar"></i> <span>Purchase Orders</span></a>
+            <a href="#promotions" class="nav-item"><i class="fa-solid fa-percent"></i> <span>Promotions</span></a>
+            <a href="#loyalty" class="nav-item"><i class="fa-solid fa-award"></i> <span>Loyalty Program</span></a>
+            <a href="#revenue" class="nav-item"><i class="fa-solid fa-sack-dollar"></i> <span>Revenue</span></a>
+            <a href="#sales" class="nav-item"><i class="fa-solid fa-chart-pie"></i> <span>Sales Analytics</span></a>
+            <a href="#reviews" class="nav-item"><i class="fa-regular fa-star-half-stroke"></i> <span>Reviews</span></a>
+            <a href="#employees" class="nav-item"><i class="fa-solid fa-id-card"></i> <span>Employees</span></a>
+            <a href="#locations" class="nav-item"><i class="fa-solid fa-store"></i> <span>Store Locations</span></a>
+            <a href="#reports" class="nav-item"><i class="fa-solid fa-file-contract"></i> <span>Reports</span></a>
+            <a href="#settings" class="nav-item"><i class="fa-solid fa-gear"></i> <span>System Settings</span></a>
+            
+            <a href="index.html" class="nav-item" style="color: #ef4444; margin-top: 16px; border-top: 1px solid var(--border-color); padding-top: 24px;">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <main class="dashboard-main">
+        
+        <!-- Sticky Header -->
+        <header class="dashboard-header">
+            <div class="header-search">
+                <i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted);"></i>
+                <input type="text" placeholder="Search orders, products, customers...">
+            </div>
+
+            <div class="header-actions">
+                <button class="toggle-sidebar-btn hamburger"><i class="fa-solid fa-bars"></i></button>
+                <button id="dirToggle" class="btn-toggle">LTR</button>
+                <button id="themeToggle" class="btn-icon"><i class="fa-solid fa-moon"></i></button>
+                <button class="btn-icon" style="position: relative;">
+                    <i class="fa-regular fa-bell"></i>
+                    <span style="position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; background: #ef4444; border-radius: 50%;"></span>
+                </button>
+                <div class="user-profile">
+                    <div class="user-avatar" style="background: var(--text-main); color: var(--bg-color);">AD</div>
+                    <span style="font-weight: 600;">Admin User</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 12px; color: var(--text-muted);"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Long Scroll Area (ScrollSpy Target) -->
+        <div class="content-area" id="contentArea">
+            
+            <div style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
+                <div>Supermarket ERP / <span style="color: var(--primary-color);">Overview</span></div>
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn-quick" style="background: var(--primary-light); color: var(--primary-color);"><i class="fa-solid fa-plus"></i> Add Product</button>
+                    <button class="btn-quick" style="background: var(--surface-color); border: 1px solid var(--border-color);"><i class="fa-solid fa-download"></i> View Reports</button>
+                </div>
+            </div>
+
+            <!-- 1. Dashboard Overview -->
+            <section id="overview" class="dashboard-section">
+                <div class="grid-4" style="margin-bottom: 24px;">
+                    <div class="kpi-card">
+                        <div class="kpi-info"><h4>Total Revenue Today</h4><h2>$12,450</h2><div class="kpi-trend trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +8.5%</div></div>
+                        <div class="kpi-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--primary-color);"><i class="fa-solid fa-dollar-sign"></i></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-info"><h4>Active Orders</h4><h2>342</h2><div class="kpi-trend trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +12%</div></div>
+                        <div class="kpi-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;"><i class="fa-solid fa-cart-shopping"></i></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-info"><h4>Low Stock Alerts</h4><h2>18</h2><div class="kpi-trend trend-down"><i class="fa-solid fa-arrow-trend-down"></i> -5 items</div></div>
+                        <div class="kpi-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-info"><h4>New Customers</h4><h2>45</h2><div class="kpi-trend trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +2.1%</div></div>
+                        <div class="kpi-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;"><i class="fa-solid fa-users"></i></div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3 style="margin-bottom: 24px;">Activity Timeline</h3>
+                    <div class="timeline">
+                        <div class="timeline-item active"><h4>System Update Completed</h4><p style="color: var(--text-muted); font-size: 14px;">10 minutes ago</p></div>
+                        <div class="timeline-item"><h4>New Supplier Added: Organic Farms LLC</h4><p style="color: var(--text-muted); font-size: 14px;">1 hour ago</p></div>
+                        <div class="timeline-item"><h4>Bulk Import: 500 new products</h4><p style="color: var(--text-muted); font-size: 14px;">3 hours ago</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Product Management -->
+            <section id="products" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-boxes-stacked"></i> Product Management</h2>
+                <div class="dashboard-card">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+                        <input type="text" placeholder="Search SKU or Name..." style="padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-main); flex: 1 1 200px;">
+                        <button class="btn btn-primary" style="padding: 10px 20px; flex: 1 1 auto;">Add New Product</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="erp-table">
+                            <tr><th>Product Name</th><th>SKU</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
+                            <tr><td>Organic Bananas</td><td>FRU-001</td><td>Produce</td><td>$1.99/lb</td><td>450</td><td><span class="status-badge status-active">Active</span></td><td><i class="fa-solid fa-pen" style="cursor: pointer;"></i></td></tr>
+                            <tr><td>Almond Milk 1L</td><td>DAI-024</td><td>Dairy</td><td>$4.49</td><td>12</td><td><span class="status-badge status-warning">Low Stock</span></td><td><i class="fa-solid fa-pen" style="cursor: pointer;"></i></td></tr>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Department Management -->
+            <section id="departments" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-layer-group"></i> Department Management</h2>
+                <div class="grid-3">
+                    <div class="product-card"><h4>Fresh Produce</h4><p>245 Items</p></div>
+                    <div class="product-card"><h4>Bakery & Deli</h4><p>112 Items</p></div>
+                    <div class="product-card"><h4>Frozen Foods</h4><p>340 Items</p></div>
+                </div>
+            </section>
+
+            <!-- 4. Category Management -->
+            <section id="categories" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-tags"></i> Category Management</h2>
+                <div class="dashboard-card">
+                    <p style="color: var(--text-muted); margin-bottom: 16px;">Manage nested product categories (e.g. Dairy > Milk > Almond Milk)</p>
+                    <div style="background: var(--bg-color); padding: 16px; border-radius: 12px; border: 1px solid var(--border-color);">
+                        <i class="fa-solid fa-folder"></i> Dairy & Eggs
+                        <div style="margin-left: 24px; margin-top: 8px;"><i class="fa-regular fa-folder-open"></i> Milk Alternatives</div>
+                        <div style="margin-left: 24px; margin-top: 8px;"><i class="fa-solid fa-folder"></i> Cheese</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Inventory Management -->
+            <section id="inventory" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-warehouse"></i> Inventory Management</h2>
+                <div class="dashboard-card">
+                    <h3 style="margin-bottom: 16px;">Warehouse Stock Heatmap</h3>
+                    <div class="heatmap-grid">
+                        <div class="heat-cell heat-low"></div><div class="heat-cell heat-high"></div><div class="heat-cell heat-med"></div><div class="heat-cell heat-low"></div><div class="heat-cell heat-low"></div>
+                        <div class="heat-cell heat-med"></div><div class="heat-cell heat-low"></div><div class="heat-cell heat-high"></div><div class="heat-cell heat-med"></div><div class="heat-cell heat-high"></div>
+                        <div class="heat-cell heat-high"></div><div class="heat-cell heat-high"></div><div class="heat-cell heat-med"></div><div class="heat-cell heat-low"></div><div class="heat-cell heat-med"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Low Stock Alerts -->
+            <section id="low-stock" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-triangle-exclamation"></i> Low Stock Alerts</h2>
+                <div class="dashboard-card">
+                    <div class="table-container">
+                        <table class="erp-table">
+                            <tr><th>Product</th><th>Current Stock</th><th>Reorder Level</th><th>Action</th></tr>
+                            <tr><td>Whole Wheat Bread</td><td><strong style="color: #ef4444;">2</strong></td><td>15</td><td><button class="btn-quick" style="background: var(--primary-color); color: white;">Order Now</button></td></tr>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Order Management (Kanban) -->
+            <section id="orders" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-cart-arrow-down"></i> Order Kanban Board</h2>
+                <div class="kanban-board">
+                    <div class="kanban-column">
+                        <div class="kanban-header">New Orders <span class="badge" style="background: var(--bg-color);">12</span></div>
+                        <div class="kanban-card"><strong>#ORD-9921</strong><p>12 Items • $45.90</p><p style="font-size: 12px; color: var(--text-muted);">2 mins ago</p></div>
+                        <div class="kanban-card"><strong>#ORD-9922</strong><p>4 Items • $12.50</p><p style="font-size: 12px; color: var(--text-muted);">5 mins ago</p></div>
+                    </div>
+                    <div class="kanban-column">
+                        <div class="kanban-header">Packing <span class="badge" style="background: var(--bg-color);">5</span></div>
+                        <div class="kanban-card"><strong>#ORD-9915</strong><p>32 Items • $145.00</p></div>
+                    </div>
+                    <div class="kanban-column">
+                        <div class="kanban-header">Ready for Delivery <span class="badge" style="background: var(--bg-color);">8</span></div>
+                        <div class="kanban-card"><strong>#ORD-9901</strong><p>Assigned to: Driver A</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. Delivery Management -->
+            <section id="delivery" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-truck-fast"></i> Delivery Tracking Dashboard</h2>
+                <div class="dashboard-card" style="padding: 0; border: none; background: transparent;">
+                    <div class="map-ui-container">
+                        <!-- Floating Control Panel -->
+                        <div class="map-controls">
+                            <h3>Fleet Status <span class="status-badge status-active">Live</span></h3>
+                            <div class="fleet-stat"><span>Active Drivers</span> <strong>12</strong></div>
+                            <div class="fleet-stat"><span>In Transit</span> <strong>8</strong></div>
+                            <div class="fleet-stat"><span>Delayed</span> <strong style="color: #ef4444;">1</strong></div>
+                            <div class="fleet-stat" style="border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: 12px;">
+                                <span>Total Deliveries Today</span> <strong style="font-size: 18px;">145</strong>
+                            </div>
+                        </div>
+
+                        <!-- Store Hub (Center) -->
+                        <div class="map-marker marker-store" style="top: 50%; left: 50%;">
+                            <div class="marker-tooltip">Main Fulfillment Center</div>
+                            <div class="marker-icon"><i class="fa-solid fa-store"></i><div class="marker-pulse"></div></div>
+                        </div>
+
+                        <!-- Routes (Simulated dashed lines connecting drivers to store) -->
+                        <div class="map-route" style="top: 25%; left: 30%; width: 20%; height: 25%; border-bottom: none; border-left: none;"></div>
+                        <div class="map-route" style="top: 50%; left: 50%; width: 25%; height: 20%; border-top: none; border-left: none;"></div>
+                        
+                        <!-- Driver 1 -->
+                        <div class="map-marker marker-active" style="top: 25%; left: 30%;">
+                            <div class="marker-tooltip">Driver: Mike J. • ETA: 5 mins</div>
+                            <div class="marker-icon"><i class="fa-solid fa-truck"></i><div class="marker-pulse"></div></div>
+                        </div>
+
+                        <!-- Driver 2 -->
+                        <div class="map-marker marker-active" style="top: 70%; left: 75%;">
+                            <div class="marker-tooltip">Driver: Sarah S. • En Route</div>
+                            <div class="marker-icon"><i class="fa-solid fa-truck"></i><div class="marker-pulse"></div></div>
+                        </div>
+
+                        <!-- Driver 3 (Delayed) -->
+                        <div class="map-marker marker-warning" style="top: 15%; left: 60%;">
+                            <div class="marker-tooltip">Driver: John D. • Traffic Delay</div>
+                            <div class="marker-icon"><i class="fa-solid fa-triangle-exclamation"></i><div class="marker-pulse"></div></div>
+                        </div>
+
+                        <!-- Zoom Controls -->
+                        <div style="position: absolute; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 8px; z-index: 20;">
+                            <button class="btn-icon" style="background: var(--surface-color); box-shadow: var(--shadow-sm);"><i class="fa-solid fa-plus"></i></button>
+                            <button class="btn-icon" style="background: var(--surface-color); box-shadow: var(--shadow-sm);"><i class="fa-solid fa-minus"></i></button>
+                            <button class="btn-icon" style="background: var(--surface-color); box-shadow: var(--shadow-sm); margin-top: 8px;"><i class="fa-solid fa-location-crosshairs"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. Delivery Staff Management -->
+            <section id="staff" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-users-gear"></i> Driver Assignment Panel</h2>
+                <div class="grid-2">
+                    <div class="driver-card">
+                        <div class="driver-avatar">M</div>
+                        <div class="driver-info"><h4>Mike Johnson</h4><p style="color: var(--text-muted); font-size: 14px;">On Route • ETA: 15 mins</p></div>
+                        <span class="status-badge status-active">Active</span>
+                    </div>
+                    <div class="driver-card">
+                        <div class="driver-avatar">S</div>
+                        <div class="driver-info"><h4>Sarah Smith</h4><p style="color: var(--text-muted); font-size: 14px;">At Store • Ready</p></div>
+                        <button class="btn btn-outline" style="padding: 6px 12px;">Assign</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. Customer Management -->
+            <section id="customers" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-users"></i> Customer Directory</h2>
+                <div class="dashboard-card">
+                    <div class="table-container">
+                        <table class="erp-table">
+                            <tr><th>Name</th><th>Email</th><th>Total Orders</th><th>LTV</th><th>Status</th></tr>
+                            <tr><td>John Doe</td><td>john@example.com</td><td>42</td><td>$1,240.00</td><td><span class="status-badge status-active">VIP</span></td></tr>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 11. Supplier Management -->
+            <section id="suppliers" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-handshake"></i> Supplier Directory</h2>
+                <div class="grid-3">
+                    <div class="product-card"><h4>Fresh Farms LLC</h4><p>Produce Supplier</p><button class="btn btn-outline" style="width: 100%; margin-top: 12px;">View Contracts</button></div>
+                    <div class="product-card"><h4>National Dairy Co.</h4><p>Dairy Supplier</p><button class="btn btn-outline" style="width: 100%; margin-top: 12px;">View Contracts</button></div>
+                </div>
+            </section>
+
+            <!-- 12. Purchase Orders -->
+            <section id="purchase-orders" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-file-invoice-dollar"></i> Purchase Orders</h2>
+                <div class="dashboard-card">
+                    <div class="table-container">
+                        <table class="erp-table">
+                            <tr><th>PO Number</th><th>Supplier</th><th>Amount</th><th>Expected Date</th><th>Status</th></tr>
+                            <tr><td>PO-2026-089</td><td>Fresh Farms LLC</td><td>$4,500.00</td><td>Jul 29, 2026</td><td><span class="status-badge status-warning">Pending Delivery</span></td></tr>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 13. Promotions & Coupons -->
+            <section id="promotions" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-percent"></i> Promotions Manager</h2>
+                <div class="grid-2">
+                    <div class="dashboard-card" style="border: 2px dashed var(--primary-color); display: flex; align-items: center; justify-content: center; color: var(--primary-color); cursor: pointer; background: transparent;">
+                        <i class="fa-solid fa-plus" style="font-size: 24px; margin-right: 8px;"></i> Create New Offer
+                    </div>
+                    <div class="dashboard-card" style="border-left: 8px solid var(--primary-color);">
+                        <h3>SUMMER20</h3>
+                        <p style="color: var(--text-muted); margin: 8px 0;">20% OFF Site-wide. Active until Aug 1.</p>
+                        <p><strong>Redeemed:</strong> 432 times</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 14. Loyalty Program -->
+            <section id="loyalty" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-award"></i> Loyalty Analytics</h2>
+                <div class="dashboard-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <h3 style="margin: 0; font-size: 16px;">Points Issued vs Redeemed (2026)</h3>
+                        <div style="display: flex; gap: 16px; font-size: 13px; font-weight: 500; color: var(--text-muted);">
+                            <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 12px; height: 12px; border-radius: 3px; background: var(--primary-color);"></div> Issued</div>
+                            <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #fbbf24;"></div> Redeemed</div>
+                        </div>
+                    </div>
+                    <div class="bar-chart-container">
+                        <div class="chart-y-axis">
+                            <span>100k</span><span>80k</span><span>60k</span><span>40k</span><span>20k</span><span>0</span>
+                        </div>
+                        <div class="chart-bars">
+                            <div class="chart-month">
+                                <div class="bar-group">
+                                    <div class="bar bar-primary" style="height: 60%;" data-value="60,000"></div>
+                                    <div class="bar bar-secondary" style="height: 40%;" data-value="40,000"></div>
+                                </div>
+                                <span class="month-label">Jan</span>
+                            </div>
+                            <div class="chart-month">
+                                <div class="bar-group">
+                                    <div class="bar bar-primary" style="height: 75%;" data-value="75,000"></div>
+                                    <div class="bar bar-secondary" style="height: 45%;" data-value="45,000"></div>
+                                </div>
+                                <span class="month-label">Feb</span>
+                            </div>
+                            <div class="chart-month">
+                                <div class="bar-group">
+                                    <div class="bar bar-primary" style="height: 65%;" data-value="65,000"></div>
+                                    <div class="bar bar-secondary" style="height: 55%;" data-value="55,000"></div>
+                                </div>
+                                <span class="month-label">Mar</span>
+                            </div>
+                            <div class="chart-month">
+                                <div class="bar-group">
+                                    <div class="bar bar-primary" style="height: 85%;" data-value="85,000"></div>
+                                    <div class="bar bar-secondary" style="height: 60%;" data-value="60,000"></div>
+                                </div>
+                                <span class="month-label">Apr</span>
+                            </div>
+                            <div class="chart-month">
+                                <div class="bar-group">
+                                    <div class="bar bar-primary" style="height: 95%;" data-value="95,000"></div>
+                                    <div class="bar bar-secondary" style="height: 80%;" data-value="80,000"></div>
+                                </div>
+                                <span class="month-label">May</span>
+                            </div>
+                            <div class="chart-month">
+                                <div class="bar-group">
+                                    <div class="bar bar-primary" style="height: 100%;" data-value="100,000"></div>
+                                    <div class="bar bar-secondary" style="height: 90%;" data-value="90,000"></div>
+                                </div>
+                                <span class="month-label">Jun</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 15. Revenue Dashboard -->
+            <section id="revenue" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-sack-dollar"></i> Revenue Dashboard</h2>
+                <div class="grid-2">
+                    <div class="dashboard-card" style="padding-bottom: 12px; display: flex; flex-direction: column;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px;">
+                            <div>
+                                <h3 style="margin: 0; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted);">YTD Revenue Growth</h3>
+                                <div style="font-size: 32px; font-weight: 700; color: var(--text-main); margin-top: 4px; line-height: 1;">$845,230 <span style="font-size: 14px; font-weight: 600; color: var(--primary-color); vertical-align: middle; margin-left: 8px;"><i class="fa-solid fa-arrow-trend-up"></i> +14.5%</span></div>
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <span class="status-badge" style="background: var(--bg-color); color: var(--text-muted); cursor: pointer; font-size: 11px;">Q1</span>
+                                <span class="status-badge status-active" style="cursor: pointer; font-size: 11px;">Q2</span>
+                            </div>
+                        </div>
+                        <div class="area-chart-container" style="flex: 1; min-height: 180px; position: relative;">
+                            <svg viewBox="0 0 800 200" preserveAspectRatio="none" style="width: 100%; height: 100%; overflow: visible;">
+                                <defs>
+                                    <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="var(--primary-color)" stop-opacity="0.3"></stop>
+                                        <stop offset="100%" stop-color="var(--primary-color)" stop-opacity="0"></stop>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Grid lines -->
+                                <line x1="0" y1="50" x2="800" y2="50" stroke="var(--border-color)" stroke-dasharray="4,4" />
+                                <line x1="0" y1="100" x2="800" y2="100" stroke="var(--border-color)" stroke-dasharray="4,4" />
+                                <line x1="0" y1="150" x2="800" y2="150" stroke="var(--border-color)" stroke-dasharray="4,4" />
+                                
+                                <!-- Area path -->
+                                <path d="M0,180 C100,160 200,100 300,120 C400,140 500,40 600,60 C700,80 800,20 800,20 L800,200 L0,200 Z" fill="url(#areaGradient)" />
+                                <!-- Line path -->
+                                <path d="M0,180 C100,160 200,100 300,120 C400,140 500,40 600,60 C700,80 800,20 800,20" fill="none" stroke="var(--primary-color)" stroke-width="4" stroke-linecap="round" />
+                                
+                                <!-- Data Points -->
+                                <circle cx="100" cy="160" r="6" fill="var(--surface-color)" stroke="var(--primary-color)" stroke-width="3" class="chart-point"><title>$42,000 (Feb)</title></circle>
+                                <circle cx="300" cy="120" r="6" fill="var(--surface-color)" stroke="var(--primary-color)" stroke-width="3" class="chart-point"><title>$85,000 (Apr)</title></circle>
+                                <circle cx="500" cy="40" r="6" fill="var(--surface-color)" stroke="var(--primary-color)" stroke-width="3" class="chart-point"><title>$145,000 (Jun)</title></circle>
+                                <circle cx="800" cy="20" r="8" fill="var(--primary-color)" stroke="var(--surface-color)" stroke-width="3" class="chart-point"><title>$165,000 (Aug)</title></circle>
+                            </svg>
+                        </div>
+                        <!-- X Axis Labels -->
+                        <div style="display: flex; justify-content: space-between; margin-top: 12px; color: var(--text-muted); font-size: 12px; font-weight: 500; border-top: 1px solid var(--border-color); padding-top: 12px;">
+                            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span>
+                        </div>
+                    </div>
+                    <div class="dashboard-card" style="display: flex; flex-direction: column;">
+                        <h3 style="margin: 0 0 8px 0; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted);">Revenue by Department</h3>
+                        <div class="donut-chart-container">
+                            <div class="donut-chart">
+                                <div class="donut-inner">
+                                    <span>$845k</span>
+                                    <small>Total YTD</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item"><div style="display: flex; align-items: center;"><div class="legend-dot" style="background: var(--primary-color);"></div> Fresh Produce</div> <strong>45%</strong></div>
+                            <div class="legend-item"><div style="display: flex; align-items: center;"><div class="legend-dot" style="background: #fbbf24;"></div> Bakery & Deli</div> <strong>30%</strong></div>
+                            <div class="legend-item"><div style="display: flex; align-items: center;"><div class="legend-dot" style="background: #3b82f6;"></div> Frozen Foods</div> <strong>15%</strong></div>
+                            <div class="legend-item"><div style="display: flex; align-items: center;"><div class="legend-dot" style="background: #ef4444;"></div> Household</div> <strong>10%</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 16. Sales Analytics -->
+            <section id="sales" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-chart-pie"></i> Sales Analytics</h2>
+                <div class="dashboard-card" style="padding-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <h3 style="margin: 0; font-size: 16px;">Hourly Sales Volume (Weekly Heatmap)</h3>
+                        <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--text-muted);">
+                            Low 
+                            <div style="display: flex; gap: 2px;">
+                                <div class="hm-1" style="width: 14px; height: 14px; border-radius: 3px;"></div>
+                                <div class="hm-3" style="width: 14px; height: 14px; border-radius: 3px;"></div>
+                                <div class="hm-5" style="width: 14px; height: 14px; border-radius: 3px;"></div>
+                            </div> 
+                            High
+                        </div>
+                    </div>
+                    <div class="heatmap-container">
+                        <!-- Mon -->
+                        <div class="heatmap-y-label">Mon</div>
+                        <div class="heatmap-cell hm-1" data-tooltip="$1.2k (8 AM)"></div><div class="heatmap-cell hm-2" data-tooltip="$2.1k (9 AM)"></div><div class="heatmap-cell hm-3" data-tooltip="$3.4k (10 AM)"></div><div class="heatmap-cell hm-4" data-tooltip="$4.5k (11 AM)"></div><div class="heatmap-cell hm-5" data-tooltip="$6.2k (12 PM)"></div><div class="heatmap-cell hm-4" data-tooltip="$4.8k (1 PM)"></div><div class="heatmap-cell hm-2" data-tooltip="$2.3k (2 PM)"></div><div class="heatmap-cell hm-2" data-tooltip="$2.0k (3 PM)"></div><div class="heatmap-cell hm-3" data-tooltip="$3.1k (4 PM)"></div><div class="heatmap-cell hm-5" data-tooltip="$5.9k (5 PM)"></div><div class="heatmap-cell hm-5" data-tooltip="$6.1k (6 PM)"></div><div class="heatmap-cell hm-3" data-tooltip="$3.5k (7 PM)"></div>
+                        <!-- Tue -->
+                        <div class="heatmap-y-label">Tue</div>
+                        <div class="heatmap-cell hm-1" data-tooltip="$1.1k (8 AM)"></div><div class="heatmap-cell hm-1" data-tooltip="$1.8k (9 AM)"></div><div class="heatmap-cell hm-2" data-tooltip="$2.9k (10 AM)"></div><div class="heatmap-cell hm-3" data-tooltip="$3.8k (11 AM)"></div><div class="heatmap-cell hm-4" data-tooltip="$4.9k (12 PM)"></div><div class="heatmap-cell hm-3" data-tooltip="$3.7k (1 PM)"></div><div class="heatmap-cell hm-2" data-tooltip="$2.1k (2 PM)"></div><div class="heatmap-cell hm-1" data-tooltip="$1.7k (3 PM)"></div><div class="heatmap-cell hm-2" data-tooltip="$2.6k (4 PM)"></div><div class="heatmap-cell hm-4" data-tooltip="$4.7k (5 PM)"></div><div class="heatmap-cell hm-5" data-tooltip="$5.8k (6 PM)"></div><div class="heatmap-cell hm-2" data-tooltip="$2.9k (7 PM)"></div>
+                        <!-- Wed -->
+                        <div class="heatmap-y-label">Wed</div>
+                        <div class="heatmap-cell hm-1" data-tooltip="$1.0k (8 AM)"></div><div class="heatmap-cell hm-2" data-tooltip="$2.0k (9 AM)"></div><div class="heatmap-cell hm-3" data-tooltip="$3.1k (10 AM)"></div><div class="heatmap-cell hm-4" data-tooltip="$4.1k (11 AM)"></div><div class="heatmap-cell hm-5" data-tooltip="$5.7k (12 PM)"></div><div class="heatmap-cell hm-3" data-tooltip="$3.9k (1 PM)"></div><div class="heatmap-cell hm-2" data-tooltip="$2.4k (2 PM)"></div><div class="heatmap-cell hm-2" data-tooltip="$2.2k (3 PM)"></div><div class="heatmap-cell hm-3" data-tooltip="$3.4k (4 PM)"></div><div class="heatmap-cell hm-4" data-tooltip="$5.1k (5 PM)"></div><div class="heatmap-cell hm-4" data-tooltip="$5.3k (6 PM)"></div><div class="heatmap-cell hm-3" data-tooltip="$3.2k (7 PM)"></div>
+                        <!-- Thu -->
+                        <div class="heatmap-y-label">Thu</div>
+                        <div class="heatmap-cell hm-1" data-tooltip="$1.3k (8 AM)"></div><div class="heatmap-cell hm-2" data-tooltip="$2.3k (9 AM)"></div><div class="heatmap-cell hm-4" data-tooltip="$4.2k (10 AM)"></div><div class="heatmap-cell hm-5" data-tooltip="$5.8k (11 AM)"></div><div class="heatmap-cell hm-5" data-tooltip="$6.5k (12 PM)"></div><div class="heatmap-cell hm-4" data-tooltip="$4.6k (1 PM)"></div><div class="heatmap-cell hm-3" data-tooltip="$3.2k (2 PM)"></div><div class="heatmap-cell hm-2" data-tooltip="$2.5k (3 PM)"></div><div class="heatmap-cell hm-4" data-tooltip="$4.1k (4 PM)"></div><div class="heatmap-cell hm-5" data-tooltip="$6.2k (5 PM)"></div><div class="heatmap-cell hm-5" data-tooltip="$6.4k (6 PM)"></div><div class="heatmap-cell hm-4" data-tooltip="$4.2k (7 PM)"></div>
+                        <!-- Fri -->
+                        <div class="heatmap-y-label">Fri</div>
+                        <div class="heatmap-cell hm-2" data-tooltip="$2.1k (8 AM)"></div><div class="heatmap-cell hm-3" data-tooltip="$3.5k (9 AM)"></div><div class="heatmap-cell hm-4" data-tooltip="$4.8k (10 AM)"></div><div class="heatmap-cell hm-5" data-tooltip="$6.2k (11 AM)"></div><div class="heatmap-cell hm-5" data-tooltip="$7.8k (12 PM)"></div><div class="heatmap-cell hm-5" data-tooltip="$6.9k (1 PM)"></div><div class="heatmap-cell hm-4" data-tooltip="$4.7k (2 PM)"></div><div class="heatmap-cell hm-4" data-tooltip="$4.9k (3 PM)"></div><div class="heatmap-cell hm-5" data-tooltip="$6.8k (4 PM)"></div><div class="heatmap-cell hm-5" data-tooltip="$8.4k (5 PM)"></div><div class="heatmap-cell hm-5" data-tooltip="$8.9k (6 PM)"></div><div class="heatmap-cell hm-5" data-tooltip="$7.2k (7 PM)"></div>
+                    </div>
+                    <!-- X Axis Labels -->
+                    <div class="heatmap-x-axis">
+                        <div></div> <!-- empty corner -->
+                        <div class="heatmap-x-label">8 AM</div><div class="heatmap-x-label">9 AM</div><div class="heatmap-x-label">10 AM</div><div class="heatmap-x-label">11 AM</div><div class="heatmap-x-label">12 PM</div><div class="heatmap-x-label">1 PM</div><div class="heatmap-x-label">2 PM</div><div class="heatmap-x-label">3 PM</div><div class="heatmap-x-label">4 PM</div><div class="heatmap-x-label">5 PM</div><div class="heatmap-x-label">6 PM</div><div class="heatmap-x-label">7 PM</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 17. Customer Reviews -->
+            <section id="reviews" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-regular fa-star-half-stroke"></i> Customer Reviews</h2>
+                <div class="dashboard-card">
+                    <div style="padding: 16px; border-bottom: 1px solid var(--border-color);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <strong>Jane Smith</strong>
+                            <div style="color: #fbbf24;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+                        </div>
+                        <p style="color: var(--text-muted);">"Great fresh produce, delivery was a bit late today though."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 18. Employee Management -->
+            <section id="employees" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-id-card"></i> Employee Directory</h2>
+                <div class="dashboard-card">
+                    <div class="table-container">
+                        <table class="erp-table">
+                            <tr><th>Employee Name</th><th>Role</th><th>Store Location</th><th>Status</th></tr>
+                            <tr><td>Tom Harris</td><td>Store Manager</td><td>Downtown Store</td><td><span class="status-badge status-active">Active</span></td></tr>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 19. Store Locations -->
+            <section id="locations" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-store"></i> Store Locations</h2>
+                <div class="grid-2">
+                    <div class="dashboard-card"><h4>Downtown Store</h4><p style="color: var(--text-muted);">123 Main St.</p><p style="margin-top: 16px;"><strong>Status:</strong> Open</p></div>
+                    <div class="dashboard-card"><h4>Uptown Store</h4><p style="color: var(--text-muted);">456 North Ave.</p><p style="margin-top: 16px;"><strong>Status:</strong> Open</p></div>
+                </div>
+            </section>
+
+            <!-- 20. Reports & Analytics -->
+            <section id="reports" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-file-contract"></i> Reports Manager</h2>
+                <div class="grid-3">
+                    <div class="product-card"><i class="fa-solid fa-file-excel"></i><h4>Monthly Sales</h4><button class="btn btn-outline" style="width: 100%; margin-top: 12px;">Download</button></div>
+                    <div class="product-card"><i class="fa-solid fa-file-pdf"></i><h4>Inventory Audit</h4><button class="btn btn-outline" style="width: 100%; margin-top: 12px;">Download</button></div>
+                    <div class="product-card"><i class="fa-solid fa-file-csv"></i><h4>Tax Report Q2</h4><button class="btn btn-outline" style="width: 100%; margin-top: 12px;">Download</button></div>
+                </div>
+            </section>
+
+            <!-- 21. System Settings -->
+            <section id="settings" class="dashboard-section">
+                <h2 class="section-title"><i class="fa-solid fa-gear"></i> System Settings</h2>
+                <div class="dashboard-card">
+                    <div class="grid-2">
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Store Name</label>
+                            <input type="text" value="FreshMart Supermarket" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); font-family: inherit; color: var(--text-main);">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Currency Symbol</label>
+                            <input type="text" value="$" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); font-family: inherit; color: var(--text-main);">
+                        </div>
+                    </div>
+                    <div style="margin-top: 24px;">
+                        <button class="btn btn-primary">Save ERP Configuration</button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Floating Actions -->
+    <div class="floating-actions">
+        <button class="float-btn" id="backToTop" style="display: none; opacity: 0;"><i class="fa-solid fa-arrow-up"></i></button>
+        <button class="float-btn" title="Help Assistant"><i class="fa-solid fa-circle-question"></i></button>
+    </div>
+
+    <!-- Script references -->
+    <script src="dashboard.js"></script>
+</body>
+</html>

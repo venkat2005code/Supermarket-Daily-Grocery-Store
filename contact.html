@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - FreshMart</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2322c55e%22/><text x=%2250%22 y=%2270%22 font-family=%22Outfit, sans-serif%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>F</text></svg>">
+    <meta name="description"
+        content="Get in touch with FreshMart for any inquiries, support, or feedback regarding your grocery orders.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Contact Page Specific Styles */
+        .page-header {
+            padding: calc(var(--header-height) + 80px) 24px 60px;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), var(--bg-color)), url('bg-contact.jpeg') center/cover;
+        }
+
+        [data-theme="dark"] .page-header {
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), var(--bg-color)), url('bg-contact.jpeg') center/cover;
+        }
+
+        .page-header h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--text-main), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contact Section layout */
+        .contact-section {
+            padding: 60px 24px 100px;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+        }
+
+        /* Contact Info Blocks */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .info-block {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            background: var(--surface-color);
+            padding: 32px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .info-block:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            min-width: 60px;
+            background: var(--primary-light);
+            color: var(--primary-color);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .info-content h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .info-content p {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .info-content a {
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .info-content a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Contact Form */
+        .contact-form-wrapper {
+            background: var(--surface-color);
+            padding: 48px;
+            border-radius: 32px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-form-wrapper h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 16px;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px var(--primary-light);
+            background: var(--surface-color);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-family: inherit;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Map Section */
+        .map-section {
+            padding-bottom: 100px;
+        }
+
+        .map-wrapper {
+            border-radius: 32px;
+            overflow: hidden;
+            height: 400px;
+            background: var(--border-color);
+            position: relative;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .map-placeholder i {
+            font-size: 64px;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-wrapper {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-basket-shopping"></i>
+                FreshMart
+            </a>
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item dropdown">
+                        <a href="index.html" class="nav-link">Home <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html">Home 1 (Default)</a></li>
+                            <li><a href="home2.html">Home 2 (Search Focus)</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="shop.html" class="nav-link">Shop</a></li>
+                    <li class="nav-item"><a href="offers.html" class="nav-link">Offers</a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link"
+                            style="color: var(--primary-color);">Contact</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link">Dashboards <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="dashboard.html">User Dashboard</a></li>
+                            <li><a href="admin.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="header-actions-mobile">
+                    <a href="login.html" class="btn btn-primary">Sign In</a>
+                    <button class="btn-toggle dir-toggle" aria-label="Toggle RTL/LTR">LTR</button>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <a href="login.html" class="btn btn-primary desktop-only"
+                    style="padding: 8px 16px; border-radius: 20px; font-size: 14px; text-decoration: none;">Sign In</a>
+                <button id="dirToggle" class="btn-toggle desktop-only dir-toggle"
+                    aria-label="Toggle RTL/LTR">LTR</button>
+                <button id="themeToggle" class="btn-icon theme-toggle" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="hamburger" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Get in Touch</h1>
+                <p>Have a question about a recent grocery order or need help with a product? Our dedicated support team
+                    is here to help.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section container">
+            <div class="contact-container">
+
+                <!-- Left: Info Blocks -->
+                <div class="contact-info">
+                    <div class="info-block">
+                        <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="info-content">
+                            <h3>Store Location</h3>
+                            <p>123 Fresh Avenue, Green Valley<br>New York, NY 10001, USA</p>
+                        </div>
+                    </div>
+
+                    <div class="info-block">
+                        <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="info-content">
+                            <h3>Email Us</h3>
+                            <p>
+                                <a href="mailto:support@freshmart.com">support@freshmart.com</a><br>
+                                <a href="mailto:orders@freshmart.com">orders@freshmart.com</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="info-block">
+                        <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="info-content">
+                            <h3>Call Us</h3>
+                            <p>
+                                <a href="tel:+1234567890">+1 (234) 567-890</a><br>
+                                Mon-Sun: 8:00 AM - 10:00 PM
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Contact Form -->
+                <div class="contact-form-wrapper">
+                    <h2>Send us a Message</h2>
+                    <form action="#" method="POST" onsubmit="event.preventDefault();">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Your Email</label>
+                                <input type="email" id="email" class="form-control" placeholder="john@example.com"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control"
+                                placeholder="e.g. Issue with my delivery" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" placeholder="How can we help you today?"
+                                required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            Send Message <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Map Section Placeholder -->
+        <section class="map-section container">
+            <div class="map-wrapper">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.6173516568475!2d-73.98782068459418!3d40.74844447932681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1689255874223!5m2!1sen!2sus"
+                    width="100%" height="450" style="border:0; display: block; border-radius: 12px;" allowfullscreen=""
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section container" style="padding: 80px 24px;">
+            <div class="section-header center">
+                <h2>Frequently Asked Questions</h2>
+                <p>Quick answers to common questions about our services and delivery.</p>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+                <div
+                    style="background: var(--surface-color); padding: 24px; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">What are your delivery hours?</h3>
+                    <p style="color: var(--text-muted); line-height: 1.5;">We deliver everyday from 8:00 AM to 10:00 PM.
+                        You can choose a specific 2-hour delivery window during checkout.</p>
+                </div>
+                <div
+                    style="background: var(--surface-color); padding: 24px; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">Is there a minimum order for free delivery?</h3>
+                    <p style="color: var(--text-muted); line-height: 1.5;">Yes, orders over $50 qualify for free
+                        standard delivery. For orders under $50, a flat delivery fee of $4.99 applies.</p>
+                </div>
+                <div
+                    style="background: var(--surface-color); padding: 24px; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">How can I track my order?</h3>
+                    <p style="color: var(--text-muted); line-height: 1.5;">Once your order is dispatched, you can track
+                        it live using the 'Customer Dashboard' section on our website or mobile app.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Connect -->
+        <section class="social-connect-section"
+            style="background: var(--surface-color); padding: 60px 24px; text-align: center;">
+            <div class="container">
+                <h2 style="font-size: 32px; margin-bottom: 16px;">Connect With Us</h2>
+                <p style="color: var(--text-muted); margin-bottom: 32px;">Follow us on social media for daily updates,
+                    recipe ideas, and exclusive flash sales!</p>
+                <div style="display: flex; justify-content: center; gap: 24px;">
+                    <a href="#"
+                        style="width: 60px; height: 60px; border-radius: 50%; background: var(--bg-color); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #E1306C; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); transition: 0.3s;"
+                        onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a href="#"
+                        style="width: 60px; height: 60px; border-radius: 50%; background: var(--bg-color); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #1877F2; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); transition: 0.3s;"
+                        onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"
+                        style="width: 60px; height: 60px; border-radius: 50%; background: var(--bg-color); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #1DA1F2; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); transition: 0.3s;"
+                        onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><i
+                            class="fa-brands fa-twitter"></i></a>
+                    <a href="#"
+                        style="width: 60px; height: 60px; border-radius: 50%; background: var(--bg-color); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #FF0000; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); transition: 0.3s;"
+                        onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><i
+                            class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Store Policies -->
+        <section class="policies-section container" style="padding: 80px 24px;">
+            <div class="grid-3">
+                <div
+                    style="text-align: center; padding: 32px; background: var(--surface-color); border-radius: 16px; border: 1px solid var(--border-color);">
+                    <i class="fa-solid fa-rotate-left"
+                        style="font-size: 40px; color: var(--primary-color); margin-bottom: 16px;"></i>
+                    <h3>Easy Returns</h3>
+                    <p style="color: var(--text-muted); margin-top: 8px;">Not satisfied? Return any item within 24 hours
+                        for a full refund, no questions asked.</p>
+                </div>
+                <div
+                    style="text-align: center; padding: 32px; background: var(--surface-color); border-radius: 16px; border: 1px solid var(--border-color);">
+                    <i class="fa-solid fa-headset"
+                        style="font-size: 40px; color: var(--primary-color); margin-bottom: 16px;"></i>
+                    <h3>24/7 Support</h3>
+                    <p style="color: var(--text-muted); margin-top: 8px;">Our customer service team is available around
+                        the clock to assist you with any issues.</p>
+                </div>
+                <div
+                    style="text-align: center; padding: 32px; background: var(--surface-color); border-radius: 16px; border: 1px solid var(--border-color);">
+                    <i class="fa-solid fa-shield-halved"
+                        style="font-size: 40px; color: var(--primary-color); margin-bottom: 16px;"></i>
+                    <h3>Freshness Guarantee</h3>
+                    <p style="color: var(--text-muted); margin-top: 8px;">We guarantee 100% freshness on all produce,
+                        meat, and dairy products upon delivery.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 16px; display: inline-block;">
+                    <i class="fa-solid fa-basket-shopping"></i> FreshMart
+                </a>
+                <p>Your trusted neighborhood supermarket offering top quality products, weekly deals, and seamless home
+                    delivery.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                    <li><a href="services.html">Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support & Legal</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="dashboard.html">Customer Dashboard</a></li>
+                    <li><a href="#">Delivery Info</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 FreshMart. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offers & Deals - FreshMart</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2322c55e%22/><text x=%2250%22 y=%2270%22 font-family=%22Outfit, sans-serif%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>F</text></svg>">
+    <meta name="description" content="Discover weekly deals, digital coupons, and exclusive discounts at FreshMart.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-header {
+            padding: calc(var(--header-height) + 80px) 24px 80px;
+            text-align: center;
+            background: linear-gradient(to right, rgba(239, 68, 68, 0.85), rgba(249, 115, 22, 0.85)), url('bg-offers.jpeg') center/cover;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 32px;
+            opacity: 0.9;
+        }
+
+        .countdown-timer {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .countdown-box {
+            background: white;
+            color: #ef4444;
+            padding: 16px;
+            border-radius: 12px;
+            min-width: 80px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .countdown-box .num {
+            font-size: 32px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .countdown-box .label {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .coupon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .coupon-card {
+            border: 2px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            gap: 16px;
+            background: var(--surface-color);
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .coupon-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .coupon-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .coupon-details h3 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .coupon-details p {
+            color: #ef4444;
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .btn-clip {
+            background: var(--bg-color);
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-clip:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .bogo-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bogo-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+        .bogo-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #eab308;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-basket-shopping"></i>
+                FreshMart
+            </a>
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item dropdown">
+                        <a href="index.html" class="nav-link">Home <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html">Home 1 (Default)</a></li>
+                            <li><a href="home2.html">Home 2 (Search Focus)</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="shop.html" class="nav-link">Shop</a></li>
+                    <li class="nav-item"><a href="offers.html" class="nav-link"
+                            style="color: var(--primary-color);">Offers</a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link">Dashboards <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="dashboard.html">User Dashboard</a></li>
+                            <li><a href="admin.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="header-actions-mobile">
+                    <a href="login.html" class="btn btn-primary">Sign In</a>
+                    <button class="btn-toggle dir-toggle" aria-label="Toggle RTL/LTR">LTR</button>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <a href="login.html" class="btn btn-primary desktop-only"
+                    style="padding: 8px 16px; border-radius: 20px; font-size: 14px; text-decoration: none;">Sign In</a>
+                <button id="dirToggle" class="btn-toggle desktop-only dir-toggle"
+                    aria-label="Toggle RTL/LTR">LTR</button>
+                <button id="themeToggle" class="btn-icon theme-toggle" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="hamburger" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Promo Hero -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Weekend Mega Sale</h1>
+                <p>Save up to 50% on selected groceries, fresh produce, and household essentials. Hurry, offers end
+                    soon!</p>
+                <div class="countdown-timer">
+                    <div class="countdown-box">
+                        <span class="num">02</span>
+                        <span class="label">Days</span>
+                    </div>
+                    <div class="countdown-box">
+                        <span class="num">14</span>
+                        <span class="label">Hours</span>
+                    </div>
+                    <div class="countdown-box">
+                        <span class="num">45</span>
+                        <span class="label">Mins</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Digital Coupons -->
+        <section class="container" style="padding: 80px 24px 40px;">
+            <div class="section-header">
+                <h2>Digital Coupons</h2>
+                <a href="#" class="btn-text">Clip All <i class="fa-solid fa-scissors"></i></a>
+            </div>
+            <div class="coupon-grid">
+                <div class="coupon-card">
+                    <img src="prod_bread.png" alt="Bread" class="coupon-img">
+                    <div class="coupon-details">
+                        <h3>Artisan Breads</h3>
+                        <p>$1.00 OFF</p>
+                        <button class="btn-clip">Clip Coupon</button>
+                    </div>
+                </div>
+                <div class="coupon-card">
+                    <img src="prod_avocados.png" alt="Avocados" class="coupon-img">
+                    <div class="coupon-details">
+                        <h3>Hass Avocados</h3>
+                        <p>$0.50 OFF</p>
+                        <button class="btn-clip">Clip Coupon</button>
+                    </div>
+                </div>
+                <div class="coupon-card">
+                    <img src="prod_milk.png" alt="Milk" class="coupon-img">
+                    <div class="coupon-details">
+                        <h3>Organic Dairy</h3>
+                        <p>$2.00 OFF</p>
+                        <button class="btn-clip">Clip Coupon</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. BOGO Deals -->
+        <section class="container" style="padding: 40px 24px;">
+            <div class="section-header">
+                <h2>Buy One, Get One Free</h2>
+            </div>
+            <div class="product-grid">
+                <div class="bogo-card">
+                    <div class="bogo-badge">BOGO FREE</div>
+                    <div class="product-img-wrap" style="height: 180px;"><img src="prod_vegetables.png" alt="Salad">
+                    </div>
+                    <div class="product-info" style="padding: 16px;">
+                        <h3>Pre-washed Spring Mix</h3>
+                        <p class="price" style="margin-bottom: 8px;">$4.99</p>
+                        <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="bogo-card">
+                    <div class="bogo-badge">BOGO FREE</div>
+                    <div class="product-img-wrap" style="height: 180px;"><img src="prod_carrots.png" alt="Carrots">
+                    </div>
+                    <div class="product-info" style="padding: 16px;">
+                        <h3>Baby Carrots (1lb)</h3>
+                        <p class="price" style="margin-bottom: 8px;">$2.49</p>
+                        <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="bogo-card">
+                    <div class="bogo-badge">BOGO FREE</div>
+                    <div class="product-img-wrap" style="height: 180px;"><img src="prod_cereal.png" alt="Cereal"></div>
+                    <div class="product-info" style="padding: 16px;">
+                        <h3>Oat Crunch Cereal</h3>
+                        <p class="price" style="margin-bottom: 8px;">$5.49</p>
+                        <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="bogo-card">
+                    <div class="bogo-badge">BOGO FREE</div>
+                    <div class="product-img-wrap" style="height: 180px;"><img src="prod_chips.png" alt="Chips"></div>
+                    <div class="product-info" style="padding: 16px;">
+                        <h3>Kettle Potato Chips</h3>
+                        <p class="price" style="margin-bottom: 8px;">$3.99</p>
+                        <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Clearance -->
+        <section class="container" style="padding: 40px 24px;">
+            <div class="section-header">
+                <h2>Clearance & Last Chance</h2>
+            </div>
+            <div class="product-grid">
+                <div class="product-card" style="border-color: #ef4444;">
+                    <div
+                        style="position: absolute; top: 12px; left: 12px; background: #ef4444; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; z-index: 2;">
+                        50% OFF</div>
+                    <div class="product-img-wrap" style="height: 180px;"><img src="prod_yogurt.png" alt="Yogurt"></div>
+                    <div class="product-info" style="padding: 16px;">
+                        <h3>Greek Yogurt (Assorted)</h3>
+                        <p class="price" style="margin-bottom: 8px; color: #ef4444;">$0.99 <span
+                                style="text-decoration: line-through; color: var(--text-muted); font-size: 14px;">$1.99</span>
+                        </p>
+                        <button class="btn btn-outline" style="width: 100%;">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" style="border-color: #ef4444;">
+                    <div
+                        style="position: absolute; top: 12px; left: 12px; background: #ef4444; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; z-index: 2;">
+                        40% OFF</div>
+                    <div class="product-img-wrap" style="height: 180px;"><img src="prod_eggs.png" alt="Eggs"></div>
+                    <div class="product-info" style="padding: 16px;">
+                        <h3>Free Range Eggs</h3>
+                        <p class="price" style="margin-bottom: 8px; color: #ef4444;">$3.59 <span
+                                style="text-decoration: line-through; color: var(--text-muted); font-size: 14px;">$5.99</span>
+                        </p>
+                        <button class="btn btn-outline" style="width: 100%;">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Loyalty Program Integration -->
+        <section class="loyalty-promo"
+            style="background: var(--surface-color); padding: 80px 24px; text-align: center; margin: 40px 0;">
+            <div class="container">
+                <i class="fa-solid fa-crown" style="font-size: 64px; color: #eab308; margin-bottom: 24px;"></i>
+                <h2 style="font-size: 32px; margin-bottom: 16px;">Unlock Extra Savings with FreshMart Plus</h2>
+                <p style="font-size: 18px; color: var(--text-muted); max-width: 600px; margin: 0 auto 32px;">Members get
+                    an additional 10% off all clearance items and double points on BOGO deals.</p>
+                <a href="services.html" class="btn btn-primary" style="padding: 16px 32px; font-size: 18px;">Join
+                    FreshMart Plus</a>
+            </div>
+        </section>
+
+        <!-- 6. Newsletter Signup -->
+        <section class="newsletter-section container">
+            <div class="newsletter-card">
+                <div class="newsletter-content">
+                    <h2>Never Miss a Deal</h2>
+                    <p>Subscribe to get the weekly flyer and exclusive digital coupons delivered right to your inbox
+                        every Sunday.</p>
+                </div>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 16px; display: inline-block;">
+                    <i class="fa-solid fa-basket-shopping"></i> FreshMart
+                </a>
+                <p>Your trusted neighborhood supermarket offering top quality products, weekly deals, and seamless home
+                    delivery.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                    <li><a href="services.html">Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support & Legal</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="dashboard.html">Customer Dashboard</a></li>
+                    <li><a href="#">Delivery Info</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 FreshMart. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

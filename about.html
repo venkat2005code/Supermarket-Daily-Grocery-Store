@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - FreshMart</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2322c55e%22/><text x=%2250%22 y=%2270%22 font-family=%22Outfit, sans-serif%22 font-size=%2270%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>F</text></svg>">
+    <meta name="description"
+        content="Learn more about FreshMart, your neighborhood supermarket committed to quality, community, and fresh daily groceries.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* About Page Specific Styles */
+        .page-header {
+            padding: calc(var(--header-height) + 80px) 24px 80px;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), var(--bg-color)), url('bg-about.jpeg') center/cover;
+        }
+
+        [data-theme="dark"] .page-header {
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), var(--bg-color)), url('bg-about.jpeg') center/cover;
+        }
+
+        .page-header h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--text-main), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Our Story Section */
+        .story-section {
+            padding: 100px 24px;
+        }
+
+        .story-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-content h2 {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .story-content p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+
+        .story-image-wrapper {
+            position: relative;
+            border-radius: 32px;
+            background: var(--primary-light);
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .story-image-wrapper i {
+            font-size: 120px;
+            color: var(--primary-color);
+            opacity: 0.8;
+            animation: pulse 4s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Mission & Values */
+        .values-section {
+            background: var(--surface-color);
+            padding: 100px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .value-card {
+            background: var(--bg-color);
+            padding: 48px 32px;
+            border-radius: 24px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-light);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 24px;
+        }
+
+        .value-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .value-card p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 100px 24px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .stat-item p {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 992px) {
+            .story-container {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid,
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .values-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-basket-shopping"></i>
+                FreshMart
+            </a>
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item dropdown">
+                        <a href="index.html" class="nav-link">Home <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html">Home 1 (Default)</a></li>
+                            <li><a href="home2.html">Home 2 (Search Focus)</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="about.html" class="nav-link"
+                            style="color: var(--primary-color);">About</a></li>
+                    <li class="nav-item"><a href="shop.html" class="nav-link">Shop</a></li>
+                    <li class="nav-item"><a href="offers.html" class="nav-link">Offers</a></li>
+                    <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link">Dashboards <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="dashboard.html">User Dashboard</a></li>
+                            <li><a href="admin.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="header-actions-mobile">
+                    <a href="login.html" class="btn btn-primary">Sign In</a>
+                    <button class="btn-toggle dir-toggle" aria-label="Toggle RTL/LTR">LTR</button>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <a href="login.html" class="btn btn-primary desktop-only"
+                    style="padding: 8px 16px; border-radius: 20px; font-size: 14px; text-decoration: none;">Sign In</a>
+                <button id="dirToggle" class="btn-toggle desktop-only dir-toggle"
+                    aria-label="Toggle RTL/LTR">LTR</button>
+                <button id="themeToggle" class="btn-icon theme-toggle" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="hamburger" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>About FreshMart</h1>
+                <p>Bringing the finest, freshest, and most affordable groceries right to your neighborhood and doorstep
+                    since 2010.</p>
+            </div>
+        </section>
+
+        <!-- Our Story -->
+        <section class="story-section container">
+            <div class="story-container">
+                <div class="story-image-wrapper">
+                    <img src="about-story.jpeg" alt="Our Journey" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="story-content">
+                    <h2>Our Journey to Your Table</h2>
+                    <p>What started as a small local fruit stand has evolved into a premier neighborhood supermarket. At
+                        FreshMart, we believe that everyone deserves access to high-quality, fresh food without
+                        compromising on convenience or price.</p>
+                    <p>Over the years, we have built strong relationships with local farmers, organic suppliers, and
+                        trusted brands to curate a product selection that meets the diverse needs of our community.
+                        Today, our advanced online ordering system ensures that the same quality reaches your home in
+                        minutes.</p>
+                    <div style="margin-top: 32px;">
+                        <a href="contact.html" class="btn btn-primary">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Values -->
+        <section class="values-section">
+            <div class="container">
+                <div class="section-header" style="margin-bottom: 0;">
+                    <h2>Why Choose Us</h2>
+                    <p>The core values that drive our everyday operations.</p>
+                </div>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon"><i class="fa-solid fa-seedling"></i></div>
+                        <h3>Freshness Guaranteed</h3>
+                        <p>We source our produce daily to ensure peak ripeness and flavor, prioritizing local farms and
+                            sustainable agriculture.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon"><i class="fa-solid fa-people-group"></i></div>
+                        <h3>Community First</h3>
+                        <p>We are more than just a store; we are part of the neighborhood. We actively support local
+                            events and food banks.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon"><i class="fa-solid fa-motorcycle"></i></div>
+                        <h3>Unmatched Convenience</h3>
+                        <p>With our modern app, you can easily track deliveries, manage lists, and get groceries
+                            delivered in record time.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fun Stats -->
+        <section class="stats-section container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h4>15k+</h4>
+                    <p>Products Available</p>
+                </div>
+                <div class="stat-item">
+                    <h4>50+</h4>
+                    <p>Local Farm Partners</p>
+                </div>
+                <div class="stat-item">
+                    <h4>30m</h4>
+                    <p>Average Delivery</p>
+                </div>
+                <div class="stat-item">
+                    <h4>10k+</h4>
+                    <p>Happy Customers</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Meet the Team -->
+        <section class="team-section" style="padding: 80px 24px; background: var(--surface-color);">
+            <div class="container">
+                <div class="section-header center">
+                    <h2>Meet Our Leadership</h2>
+                    <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Dedicated professionals
+                        working tirelessly behind the scenes to bring you the best supermarket experience.</p>
+                </div>
+                <div class="grid-3">
+                    <div style="text-align: center;">
+                        <img src="team-ceo.jpeg" alt="CEO"
+                            style="width: 200px; height: 200px; border-radius: 50%; object-fit: cover; margin-bottom: 16px; border: 4px solid white; box-shadow: var(--shadow-md);">
+                        <h3>David Chen</h3>
+                        <p style="color: var(--primary-color); font-weight: 600;">Founder & CEO</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="team-ops.jpeg" alt="Head of Operations"
+                            style="width: 200px; height: 200px; border-radius: 50%; object-fit: cover; margin-bottom: 16px; border: 4px solid white; box-shadow: var(--shadow-md);">
+                        <h3>Sarah Mitchell</h3>
+                        <p style="color: var(--primary-color); font-weight: 600;">Head of Operations</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400" alt="Lead Buyer"
+                            style="width: 200px; height: 200px; border-radius: 50%; object-fit: cover; margin-bottom: 16px; border: 4px solid white; box-shadow: var(--shadow-md);">
+                        <h3>Marcus Johnson</h3>
+                        <p style="color: var(--primary-color); font-weight: 600;">Lead Procurement</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Impact -->
+        <section class="impact-section container" style="padding: 80px 24px;">
+            <div class="split-layout" style="align-items: center;">
+                <div class="impact-content">
+                    <div class="section-header" style="text-align: left;">
+                        <h2>Our Commitment to Sustainability</h2>
+                    </div>
+                    <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 24px;">At FreshMart, we believe
+                        in giving back to the community and protecting our environment. All our packaging is 100%
+                        recyclable, and we actively donate surplus food to local shelters.</p>
+                    <ul
+                        style="list-style: none; display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px;">
+                        <li style="display: flex; align-items: center; gap: 12px; font-weight: 500;"><i
+                                class="fa-solid fa-check" style="color: var(--primary-color);"></i> 100% Recyclable
+                            Packaging</li>
+                        <li style="display: flex; align-items: center; gap: 12px; font-weight: 500;"><i
+                                class="fa-solid fa-check" style="color: var(--primary-color);"></i> Zero Food Waste
+                            Initiative</li>
+                        <li style="display: flex; align-items: center; gap: 12px; font-weight: 500;"><i
+                                class="fa-solid fa-check" style="color: var(--primary-color);"></i> Supporting Local
+                            Farmers</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Read Our CSR Report</a>
+                </div>
+                <div class="impact-image" style="border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-lg);">
+                    <img src="sustainability-banner.jpeg" alt="Sustainability"
+                        style="width: 100%; display: block; object-fit: cover; height: 400px;">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 16px; display: inline-block;">
+                    <i class="fa-solid fa-basket-shopping"></i> FreshMart
+                </a>
+                <p>Your trusted neighborhood supermarket offering top quality products, weekly deals, and seamless home
+                    delivery.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                    <li><a href="services.html">Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support & Legal</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="dashboard.html">Customer Dashboard</a></li>
+                    <li><a href="#">Delivery Info</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 FreshMart. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
