@@ -16,11 +16,11 @@
         .page-header {
             padding: calc(var(--header-height) + 80px) 24px 80px;
             text-align: center;
-            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), var(--bg-color)), url('bg-shop.jpeg') center/cover;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), var(--bg-color)), url('bg-shop.jpeg') center / 100% 100% no-repeat;
         }
 
         [data-theme="dark"] .page-header {
-            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), var(--bg-color)), url('bg-shop.jpeg') center/cover;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), var(--bg-color)), url('bg-shop.jpeg') center / 100% 100% no-repeat;
         }
 
         .page-header h1 {
@@ -177,18 +177,18 @@
                     </li>
                 </ul>
                 <div class="header-actions-mobile">
-                    <a href="login.html" class="btn btn-primary">Sign In</a>
                     <button class="btn-toggle dir-toggle" aria-label="Toggle RTL/LTR">LTR</button>
-                </div>
+                <a href="login.html" class="btn btn-primary">Sign In</a>
+                    </div>
             </nav>
             <div class="header-actions">
-                <a href="login.html" class="btn btn-primary desktop-only"
-                    style="padding: 8px 16px; border-radius: 20px; font-size: 14px; text-decoration: none;">Sign In</a>
                 <button id="dirToggle" class="btn-toggle desktop-only dir-toggle"
                     aria-label="Toggle RTL/LTR">LTR</button>
                 <button id="themeToggle" class="btn-icon theme-toggle" aria-label="Toggle Theme">
                     <i class="fa-solid fa-moon"></i>
                 </button>
+                <a href="login.html" class="btn btn-primary desktop-only"
+                    style="padding: 8px 16px; border-radius: 20px; font-size: 14px; text-decoration: none;">Sign In</a>
                 <button class="hamburger" aria-label="Toggle menu">
                     <i class="fa-solid fa-bars"></i>
                 </button>
@@ -366,8 +366,7 @@
         </section>
 
         <!-- 6. Quick Delivery Promo -->
-        <section class="delivery-promo"
-            style="background: var(--surface-color); padding: 80px 24px; text-align: center; border-top: 1px solid var(--border-color);">
+        <section class="delivery-promo">
             <div class="container">
                 <i class="fa-solid fa-truck-fast"
                     style="font-size: 64px; color: var(--primary-color); margin-bottom: 24px;"></i>

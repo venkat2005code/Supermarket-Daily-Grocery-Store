@@ -16,13 +16,23 @@
         /* Home 2 specific styles extending styles.css */
 
         .hero-center {
+      min-height: calc(100vh - 80px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
             text-align: center;
             padding: calc(var(--header-height) + 120px) 24px 100px;
-            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), var(--bg-color)), url('bg-home2.jpeg') center/cover;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), var(--bg-color)), url('bg-home2.jpeg') center / 100% 100% no-repeat;
         }
 
         [data-theme="dark"] .hero-center {
-            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), var(--bg-color)), url('bg-home2.jpeg') center/cover;
+      min-height: calc(100vh - 80px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), var(--bg-color)), url('bg-home2.jpeg') center / 100% 100% no-repeat;
         }
 
         .hero-center .hero-content {
@@ -252,18 +262,18 @@
                     </li>
                 </ul>
                 <div class="header-actions-mobile">
-                    <a href="login.html" class="btn btn-primary">Sign In</a>
                     <button class="btn-toggle dir-toggle" aria-label="Toggle RTL/LTR">LTR</button>
-                </div>
+                <a href="login.html" class="btn btn-primary">Sign In</a>
+                    </div>
             </nav>
             <div class="header-actions">
-                <a href="login.html" class="btn btn-primary desktop-only"
-                    style="padding: 8px 16px; border-radius: 20px; font-size: 14px; text-decoration: none;">Sign In</a>
                 <button id="dirToggle" class="btn-toggle desktop-only dir-toggle"
                     aria-label="Toggle RTL/LTR">LTR</button>
                 <button id="themeToggle" class="btn-icon theme-toggle" aria-label="Toggle Theme">
                     <i class="fa-solid fa-moon"></i>
                 </button>
+                <a href="login.html" class="btn btn-primary desktop-only"
+                    style="padding: 8px 16px; border-radius: 20px; font-size: 14px; text-decoration: none;">Sign In</a>
                 <button class="hamburger" aria-label="Toggle menu">
                     <i class="fa-solid fa-bars"></i>
                 </button>
@@ -378,39 +388,52 @@
             </div>
         </section>
 
-        <!-- Popular Categories -->
-        <section class="popular-categories-section container">
+
+        <!-- Customer Reviews -->
+        <section class="customer-reviews-section container">
             <div class="section-header">
-                <h2>Browse by Category</h2>
+                <h2>What Our Customers Say</h2>
+                <p>Don't just take our word for it. Read verified reviews from your neighbors.</p>
             </div>
-            <div class="grid-4">
-                <div style="background: var(--surface-color); padding: 24px; border-radius: 12px; text-align: center; border: 1px solid var(--border-color); cursor: pointer; transition: 0.3s;"
-                    onmouseover="this.style.borderColor='var(--primary-color)'; this.style.transform='translateY(-5px)'"
-                    onmouseout="this.style.borderColor='var(--border-color)'; this.style.transform='translateY(0)'">
-                    <i class="fa-solid fa-apple-whole"
-                        style="font-size: 32px; color: var(--primary-color); margin-bottom: 16px;"></i>
-                    <h3 style="font-size: 16px;">Fresh Fruits</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 40px;">
+                <div style="background: var(--surface-color); padding: 24px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                    <div style="color: #f59e0b; font-size: 14px; margin-bottom: 12px;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; color: var(--text-muted); margin-bottom: 16px;">"The freshest produce I've ever bought online. Delivery was exactly on time and the driver was very polite!"</p>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">SM</div>
+                        <div>
+                            <h4 style="margin: 0; font-size: 14px;">Sarah Mitchell</h4>
+                            <span style="font-size: 12px; color: var(--text-muted);">Verified Buyer</span>
+                        </div>
+                    </div>
                 </div>
-                <div style="background: var(--surface-color); padding: 24px; border-radius: 12px; text-align: center; border: 1px solid var(--border-color); cursor: pointer; transition: 0.3s;"
-                    onmouseover="this.style.borderColor='var(--primary-color)'; this.style.transform='translateY(-5px)'"
-                    onmouseout="this.style.borderColor='var(--border-color)'; this.style.transform='translateY(0)'">
-                    <i class="fa-solid fa-carrot"
-                        style="font-size: 32px; color: var(--primary-color); margin-bottom: 16px;"></i>
-                    <h3 style="font-size: 16px;">Vegetables</h3>
+                <div style="background: var(--surface-color); padding: 24px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                    <div style="color: #f59e0b; font-size: 14px; margin-bottom: 12px;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p style="font-style: italic; color: var(--text-muted); margin-bottom: 16px;">"Love the new app! It makes reordering my weekly groceries so easy. Huge time saver for my family."</p>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">JD</div>
+                        <div>
+                            <h4 style="margin: 0; font-size: 14px;">John Davis</h4>
+                            <span style="font-size: 12px; color: var(--text-muted);">Verified Buyer</span>
+                        </div>
+                    </div>
                 </div>
-                <div style="background: var(--surface-color); padding: 24px; border-radius: 12px; text-align: center; border: 1px solid var(--border-color); cursor: pointer; transition: 0.3s;"
-                    onmouseover="this.style.borderColor='var(--primary-color)'; this.style.transform='translateY(-5px)'"
-                    onmouseout="this.style.borderColor='var(--border-color)'; this.style.transform='translateY(0)'">
-                    <i class="fa-solid fa-cow"
-                        style="font-size: 32px; color: var(--primary-color); margin-bottom: 16px;"></i>
-                    <h3 style="font-size: 16px;">Dairy & Eggs</h3>
-                </div>
-                <div style="background: var(--surface-color); padding: 24px; border-radius: 12px; text-align: center; border: 1px solid var(--border-color); cursor: pointer; transition: 0.3s;"
-                    onmouseover="this.style.borderColor='var(--primary-color)'; this.style.transform='translateY(-5px)'"
-                    onmouseout="this.style.borderColor='var(--border-color)'; this.style.transform='translateY(0)'">
-                    <i class="fa-solid fa-bread-slice"
-                        style="font-size: 32px; color: var(--primary-color); margin-bottom: 16px;"></i>
-                    <h3 style="font-size: 16px;">Bakery</h3>
+                <div style="background: var(--surface-color); padding: 24px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                    <div style="color: #f59e0b; font-size: 14px; margin-bottom: 12px;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; color: var(--text-muted); margin-bottom: 16px;">"Great selection of organic items. The customer service team was also very helpful when I needed to change my order."</p>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">EL</div>
+                        <div>
+                            <h4 style="margin: 0; font-size: 14px;">Emily Lee</h4>
+                            <span style="font-size: 12px; color: var(--text-muted);">Verified Buyer</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

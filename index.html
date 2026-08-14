@@ -12,6 +12,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Full Height Hero Fix */
+    .hero {
+      min-height: calc(100vh - 80px) !important;
+      display: flex !important;
+      background-size: 100% 100% !important;
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+      align-items: center !important;
+    }
+    .hero > .container {
+      width: 100%;
+    }
+  </style>
 </head>
 
 <body>
@@ -45,18 +60,18 @@
                     </li>
                 </ul>
                 <div class="header-actions-mobile">
-                    <a href="login.html" class="btn btn-primary">Sign In</a>
                     <button class="btn-toggle dir-toggle" aria-label="Toggle RTL/LTR">LTR</button>
-                </div>
+                <a href="login.html" class="btn btn-primary">Sign In</a>
+                    </div>
             </nav>
             <div class="header-actions">
-                <a href="login.html" class="btn btn-primary desktop-only"
-                    style="padding: 8px 16px; border-radius: 20px; font-size: 14px; text-decoration: none;">Sign In</a>
                 <button id="dirToggle" class="btn-toggle desktop-only dir-toggle"
                     aria-label="Toggle RTL/LTR">LTR</button>
                 <button id="themeToggle" class="btn-icon theme-toggle" aria-label="Toggle Theme">
                     <i class="fa-solid fa-moon"></i>
                 </button>
+                <a href="login.html" class="btn btn-primary desktop-only"
+                    style="padding: 8px 16px; border-radius: 20px; font-size: 14px; text-decoration: none;">Sign In</a>
                 <button class="hamburger" aria-label="Toggle menu">
                     <i class="fa-solid fa-bars"></i>
                 </button>
@@ -65,21 +80,20 @@
     </header>
 
     <main>
-        <!-- Hero Section -->
+        <!-- 1. Understand: Hero Section -->
         <section class="hero">
             <div class="container hero-container">
                 <div class="hero-content">
                     <div class="badge">Neighborhood Supermarket</div>
                     <h1>Your Premium Daily Grocery Store</h1>
-                    <p>Experience the finest fresh produce, exclusive weekly deals, and fast home delivery. Sign in to
-                        track your orders in real-time.</p>
+                    <p>Experience the finest fresh produce, exclusive weekly deals, and fast home delivery. Sign up today to start saving on your daily essentials.</p>
                     <div class="hero-buttons">
-                        <a href="#" class="btn btn-primary">Start Shopping</a>
-                        <a href="#" class="btn btn-outline">Customer Login</a>
+                        <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+                        <a href="register.html" class="btn btn-outline">Create Account</a>
                     </div>
                 </div>
                 <div class="hero-image"
-                    style="background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('hero-banner.jpeg') center/cover;">
+                    style="background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('hero-banner.jpeg') center / 100% 100% no-repeat;">
                     <div class="glass-card mockup-card">
                         <div class="mockup-header">
                             <h3><i class="fa-solid fa-truck-fast"></i> Live Delivery Tracking</h3>
@@ -100,67 +114,48 @@
                                 <div class="step-text">On the Way</div>
                             </div>
                         </div>
-                        <p class="mockup-footer">Track your grocery orders straight to your door with our interactive
-                            dashboard.</p>
+                        <p class="mockup-footer">Track your grocery orders straight to your door with our interactive dashboard.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Departments -->
-        <section class="departments container">
+        <!-- 2. Explore: Departments & Featured Products -->
+        <section class="departments container" style="margin-top: 80px;">
             <div class="section-header">
-                <h2>Product Departments</h2>
-                <p>Explore our wide range of premium quality groceries sorted just for you.</p>
+                <div>
+                    <h2>Browse Our Departments</h2>
+                    <p>Explore our wide range of premium quality groceries sorted just for you.</p>
+                </div>
+                <a href="shop.html" class="btn-text">View All Categories <i class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="grid-layout">
-                <div class="department-card">
-                    <div class="dept-icon"><i class="fa-solid fa-apple-whole"></i></div>
+                <div class="department-card bg-image-card" style="background-image: url('dept_produce.jpg');">
                     <h3>Fresh Produce</h3>
                     <p>Farm fresh fruits & veggies</p>
                 </div>
-                <div class="department-card">
-                    <div class="dept-icon"><i class="fa-solid fa-bread-slice"></i></div>
+                <div class="department-card bg-image-card" style="background-image: url('dept_bakery.jpg');">
                     <h3>Bakery</h3>
                     <p>Oven-baked breads & pastries</p>
                 </div>
-                <div class="department-card">
-                    <div class="dept-icon"><i class="fa-solid fa-bottle-water"></i></div>
+                <div class="department-card bg-image-card" style="background-image: url('dept_beverages.jpg');">
                     <h3>Beverages</h3>
                     <p>Juices, sodas & water</p>
                 </div>
-                <div class="department-card">
-                    <div class="dept-icon"><i class="fa-solid fa-cheese"></i></div>
+                <div class="department-card bg-image-card" style="background-image: url('dept_dairy.jpg');">
                     <h3>Dairy & Eggs</h3>
                     <p>Milk, cheese & fresh eggs</p>
                 </div>
             </div>
         </section>
 
-        <!-- Weekly Deals & Coverage -->
-        <section class="info-section">
-            <div class="container split-layout">
-                <div class="info-card">
-                    <div class="card-icon"><i class="fa-solid fa-tags"></i></div>
-                    <h2>Weekly Deals</h2>
-                    <p>Save big on your everyday essentials with our carefully curated weekly promotions. Fresh deals
-                        every Monday!</p>
-                    <a href="#" class="btn-text">View Deals <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-                <div class="info-card">
-                    <div class="card-icon"><i class="fa-solid fa-map-location-dot"></i></div>
-                    <h2>Home Delivery Coverage</h2>
-                    <p>We deliver right to your neighborhood! Check if we cover your area and enjoy fast, reliable
-                        doorstep delivery.</p>
-                    <a href="#" class="btn-text">Check Coverage <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-            </div>
-        </section>
-        <!-- Featured Products -->
-        <section class="featured-products container">
+        <section class="featured-products container" style="margin-top: 60px;">
             <div class="section-header">
-                <h2>Featured Products</h2>
-                <a href="home2.html" class="btn-text">Shop All <i class="fa-solid fa-arrow-right"></i></a>
+                <div>
+                    <h2>Trending This Week</h2>
+                    <p>Discover our most popular items and fresh arrivals.</p>
+                </div>
+                <a href="offers.html" class="btn-text">See All Weekly Deals <i class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="product-grid">
                 <div class="product-card">
@@ -198,11 +193,12 @@
             </div>
         </section>
 
-        <!-- Customer Testimonials -->
-        <section class="testimonials-section">
+        <!-- 3. Trust: Customer Testimonials -->
+        <section class="testimonials-section" style="margin-top: 80px;">
             <div class="container">
                 <div class="section-header center">
                     <h2>What Our Customers Say</h2>
+                    <p style="margin-top: 8px;">Don't just take our word for it—hear from our happy shoppers!</p>
                 </div>
                 <div class="testimonials-grid">
                     <div class="testimonial-card">
@@ -230,21 +226,47 @@
                         <h4>- Emily R.</h4>
                     </div>
                 </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="about.html" class="btn btn-outline">Read More About Us</a>
+                </div>
             </div>
         </section>
 
-        <!-- Newsletter Signup -->
-        <section class="newsletter-section container">
-            <div class="newsletter-card">
-                <div class="newsletter-content">
-                    <h2>Get 15% Off Your First Order</h2>
-                    <p>Subscribe to our newsletter for exclusive weekly deals, seasonal recipes, and fresh updates
-                        delivered to your inbox.</p>
+        <!-- 4. Decide: Why Choose FreshMart & Services -->
+        <section class="info-section" style="margin-top: 80px;">
+            <div class="container split-layout">
+                <div class="info-card">
+                    <div class="card-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <h2>Fast Home Delivery</h2>
+                    <p>We deliver right to your neighborhood! Enjoy fast, reliable doorstep delivery with live tracking so you always know when your groceries arrive.</p>
+                    <a href="services.html" class="btn-text">Check Delivery Coverage <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Enter your email address" required>
-                    <button type="submit" class="btn btn-primary">Subscribe</button>
-                </form>
+                <div class="info-card">
+                    <div class="card-icon"><i class="fa-solid fa-leaf"></i></div>
+                    <h2>Premium Quality Guaranteed</h2>
+                    <p>We partner with local farmers and trusted suppliers to bring you the highest quality, freshest ingredients possible, every single day.</p>
+                    <a href="about.html" class="btn-text">Learn About Our Sourcing <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Act: Final Call to Action & Newsletter -->
+        <section class="newsletter-section container" style="margin-top: 80px; margin-bottom: 80px;">
+            <div class="newsletter-card" style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: center;">
+                <div class="newsletter-content" style="flex: 1; min-width: 300px;">
+                    <h2>Ready to Experience FreshMart?</h2>
+                    <p>Get 15% off your first order! Subscribe to our newsletter or create a free account today to start shopping.</p>
+                </div>
+                <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 16px;">
+                    <form class="newsletter-form" style="margin: 0; width: 100%; flex: none;">
+                        <input type="email" placeholder="Enter your email address" required style="flex: 1; min-width: 200px;">
+                        <button type="submit" class="btn btn-primary" style="flex: none; padding: 16px 32px;">Subscribe</button>
+                    </form>
+                    <div style="text-align: center;">
+                        <span style="color: white; margin: 0 10px;">Or</span>
+                    </div>
+                    <a href="register.html" class="btn btn-outline" style="width: 100%; text-align: center; background: transparent; border: 2px solid white; color: white;" onmouseover="this.style.background='white'; this.style.color='var(--primary-color)';" onmouseout="this.style.background='transparent'; this.style.color='white';">Join FreshMart Plus</a>
+                </div>
             </div>
         </section>
     </main>
