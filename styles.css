@@ -5,13 +5,14 @@
     --bg-color: #f8fafc;
     --surface-color: #ffffff;
     --text-main: #0f172a;
-    --text-muted: #64748b;
-    --border-color: #e2e8f0;
+    --text-muted: #475569; /* Increased contrast from #64748b */
+    --border-color: #cbd5e1; /* Increased visibility from #e2e8f0 */
     --glass-bg: rgba(255, 255, 255, 0.75);
     --glass-border: rgba(255, 255, 255, 0.5);
     --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
     --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
     --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
     --header-height: 80px;
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -23,13 +24,14 @@
     --bg-color: #0f172a;
     --surface-color: #1e293b;
     --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --border-color: #334155;
+    --text-muted: #cbd5e1; /* Increased contrast from #94a3b8 */
+    --border-color: #475569; /* Increased visibility from #334155 */
     --glass-bg: rgba(30, 41, 59, 0.75);
     --glass-border: rgba(255, 255, 255, 0.1);
     --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
     --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
 }
 
 * {
@@ -40,6 +42,7 @@
 
 body {
     font-family: 'Outfit', sans-serif;
+    font-size: 16px;
     background-color: var(--bg-color);
     color: var(--text-main);
     line-height: 1.6;
@@ -134,7 +137,7 @@ ul {
 /* Navigation */
 .nav-list {
     display: flex;
-    gap: 36px;
+    gap: 40px;
 }
 
 .nav-item {
@@ -147,7 +150,7 @@ ul {
     padding: 28px 0;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     transition: var(--transition);
     color: var(--text-main);
 }
@@ -158,6 +161,8 @@ ul {
 
 .nav-link i {
     font-size: 12px;
+    margin-top: 2px;
+    margin-left: 2px;
     transition: transform 0.3s;
 }
 
@@ -172,7 +177,7 @@ ul {
     left: 0;
     background: var(--surface-color);
     min-width: 220px;
-    border-radius: 16px;
+    border-radius: 24px;
     padding: 12px 0;
     box-shadow: var(--shadow-lg);
     border: 1px solid var(--border-color);
@@ -302,7 +307,7 @@ ul {
 }
 
 .btn {
-    padding: 16px 32px;
+    padding: 14px 28px;
     border-radius: 30px;
     font-weight: 600;
     font-size: 16px;
@@ -474,7 +479,7 @@ ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 32px;
+    gap: 40px;
 }
 
 .grid-layout>* {
@@ -486,7 +491,7 @@ ul {
     background: var(--surface-color);
     border: 1px solid var(--border-color);
     padding: 48px 32px;
-    border-radius: 32px;
+    border-radius: 24px;
     text-align: center;
     transition: var(--transition);
     cursor: pointer;
@@ -494,9 +499,9 @@ ul {
 }
 
 .department-card:hover {
-    transform: translateY(-12px);
+    transform: translateY(-8px);
     border-color: var(--primary-color);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-hover);
 }
 
 .dept-icon {
@@ -545,13 +550,14 @@ ul {
 .info-card {
     background: var(--bg-color);
     padding: 56px;
-    border-radius: 32px;
+    border-radius: 24px;
     border: 1px solid var(--border-color);
     transition: var(--transition);
+    box-shadow: var(--shadow-sm);
 }
 
 .info-card:hover {
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-hover);
     border-color: rgba(16, 185, 129, 0.3);
 }
 
@@ -688,19 +694,19 @@ ul {
 
 /* Product Grid & Cards */
 .featured-products {
-    padding: 80px 24px;
+    padding: 100px 24px;
 }
 
 .special-offers-section {
-    padding: 80px 24px;
+    padding: 100px 24px;
 }
 
 .product-grid {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 32px;
-    margin-top: 40px;
+    gap: 40px;
+    margin-top: 48px;
 }
 
 .product-grid>* {
@@ -711,10 +717,10 @@ ul {
 .product-card {
     background: var(--surface-color);
     border: 1px solid var(--border-color);
-    border-radius: 16px;
+    border-radius: 24px;
     overflow: hidden;
     position: relative;
-    transition: 0.3s;
+    transition: var(--transition);
     box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
@@ -722,7 +728,7 @@ ul {
 
 .product-card:hover {
     transform: translateY(-8px);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-hover);
     border-color: var(--primary-color);
 }
 
@@ -770,7 +776,7 @@ ul {
 
 /* Testimonials */
 .testimonials-section {
-    padding: 80px 24px;
+    padding: 100px 24px;
     background: var(--surface-color);
 }
 
@@ -778,8 +784,8 @@ ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 32px;
-    margin-top: 40px;
+    gap: 40px;
+    margin-top: 48px;
     max-width: 1200px;
     margin-left: auto;
     margin-right: auto;
@@ -793,9 +799,15 @@ ul {
 .testimonial-card {
     background: var(--bg-color);
     padding: 32px;
-    border-radius: 16px;
+    border-radius: 24px;
     border: 1px solid var(--border-color);
     position: relative;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.testimonial-card:hover {
+    box-shadow: var(--shadow-hover);
 }
 
 .testimonial-card::before {
@@ -804,7 +816,8 @@ ul {
     top: 16px;
     right: 24px;
     font-size: 64px;
-    color: var(--primary-light);
+    color: var(--primary-color);
+    opacity: 0.25;
     font-family: serif;
     line-height: 1;
 }
@@ -830,7 +843,7 @@ ul {
 
 /* Newsletter */
 .newsletter-section {
-    padding: 80px 24px;
+    padding: 100px 24px;
 }
 
 .newsletter-card {
@@ -935,7 +948,7 @@ ul {
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 20px;
+    border-radius: 24px;
     padding: 3rem;
     max-width: 480px;
     width: 100%;
@@ -1010,7 +1023,7 @@ ul {
     padding: 0.8rem 1.2rem;
     background: rgba(255, 255, 255, 0.6);
     border: 1px solid rgba(0, 0, 0, 0.1);
-    border-radius: 10px;
+    border-radius: 30px;
     font-family: inherit;
     font-size: 1rem;
     color: var(--text-dark);
@@ -1064,7 +1077,7 @@ ul {
     width: 100%;
     padding: 1rem;
     font-size: 1.1rem;
-    border-radius: 10px;
+    border-radius: 30px;
     background-color: var(--primary-color);
     color: white;
     border: none;
@@ -1092,7 +1105,7 @@ ul {
 }
 
 .social-login .btn {
-    border-radius: 10px;
+    border-radius: 30px;
     border: 1px solid var(--border-color);
     color: var(--text-main);
 }
