@@ -318,6 +318,7 @@ ul {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
 }
 
 .btn-primary {
@@ -348,7 +349,9 @@ ul {
 /* Hero Image area */
 .hero-image {
     position: relative;
-    height: 540px;
+    min-height: 540px;
+    height: auto;
+    padding: 40px;
     border-radius: 40px;
     background: linear-gradient(135deg, var(--primary-light), rgba(59, 130, 246, 0.1));
     display: flex;
